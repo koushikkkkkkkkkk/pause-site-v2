@@ -133,12 +133,17 @@
           <form class="inquiry-form" id="brief-form">
             <fieldset id="brief-fields" disabled>
               <legend class="visually-hidden">Draft your brief</legend>
-              <div class="form-field"><label for="brief-name">Your name <span>(optional)</span></label><input id="brief-name" name="name" autocomplete="name" maxlength="120" /></div>
-              <div class="form-field"><label for="brief-email">Your email <span>(optional)</span></label><input id="brief-email" name="email" type="email" autocomplete="email" maxlength="254" /></div>
+              <div class="form-field"><label for="brief-name">Your name</label><input id="brief-name" name="name" required autocomplete="name" maxlength="120" /></div>
+              <div class="form-field"><label for="brief-email">Your email</label><input id="brief-email" name="email" type="email" required autocomplete="email" maxlength="254" /></div>
               <div class="form-field"><label for="brief-message">What are you building?</label><textarea id="brief-message" name="message" required minlength="10" maxlength="4000" rows="6" aria-describedby="form-status"></textarea></div>
             </fieldset>
-            <p id="selected-services" role="status" aria-live="polite">No services selected. You can choose them above.</p>
-            <button class="button button-primary" id="submit-brief" type="submit" disabled>Send brief</button>
+            <div id="selected-services" role="status" aria-live="polite" class="selected-services-container">
+              <p class="empty-services">No services selected. You can choose them above.</p>
+            </div>
+            <button class="button button-primary" id="submit-brief" type="submit" disabled>
+              <span class="button-text">Send brief</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="button-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             <noscript>This form requires JavaScript.</noscript>
           </form>

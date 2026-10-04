@@ -156,19 +156,21 @@ test('desktop anchors do not disable navigation; brief selections copy and downl
   await page.getByRole('button', { name: 'Add Brand & strategy to brief', exact: true }).click();
   await expect(page.locator('#selected-services')).toContainText('Web design, Brand & strategy');
   await page.getByRole('button', { name: 'Remove Brand & strategy from brief', exact: true }).click();
+  await page.locator('#brief-name').fill('John Doe');
+  await page.locator('#brief-email').fill('john@example.com');
   await page.locator('#submit-brief').click();
   await expect(page.locator('#form-status')).toContainText('at least 10 characters');
   await page.locator('#brief-message').fill('We need a thoughtful website for our growing business.');
   await page.locator('#brief-email').fill('not-valid');
   await page.locator('#submit-brief').click();
   await expect(page.locator('#form-status')).toContainText('email format');
-  await page.locator('#brief-email').fill('');
+  await page.locator('#brief-email').fill('john@example.com');
   
   page.on('dialog', dialog => dialog.accept());
   await page.locator('#submit-brief').click();
-  await expect(page.locator('#submit-brief')).toHaveText('Opening mail client…');
+  await expect(page.locator('#submit-brief')).toContainText('Opening mail client…');
   await page.waitForTimeout(1050);
-  await expect(page.locator('#submit-brief')).toHaveText('Send brief');
+  await expect(page.locator('#submit-brief')).toContainText('Send brief');
 });
 
 test('reading sequence and final brief stay visible throughout the production page', async ({ page }, testInfo) => {

@@ -131,9 +131,24 @@ function syncServices() {
     button.querySelector('.selection-label').textContent = active ? 'Added to brief' : 'Add to brief';
     button.setAttribute('aria-label', `${active ? 'Remove' : 'Add'} ${button.dataset.service} ${active ? 'from' : 'to'} brief`);
   });
-  selectedNode.textContent = selected.size
-    ? `Selected: ${[...selected].join(', ')}`
-    : 'No services selected. Choose above, or describe what you need.';
+  if (selected.size > 0) {
+    selectedNode.innerHTML = '';
+    const arr = [...selected];
+    arr.forEach((service, i) => {
+      const pill = document.createElement('span');
+      pill.className = 'service-pill';
+      pill.textContent = service;
+      selectedNode.appendChild(pill);
+      if (i < arr.length - 1) {
+        const comma = document.createElement('span');
+        comma.className = 'visually-hidden';
+        comma.textContent = ', ';
+        selectedNode.appendChild(comma);
+      }
+    });
+  } else {
+    selectedNode.innerHTML = '<p class="empty-services">No services selected. You can choose them above.</p>';
+  }
 }
 serviceButtons.forEach(button => on(button, 'click', () => {
   const service = button.dataset.service;
@@ -144,15 +159,30 @@ serviceButtons.forEach(button => on(button, 'click', () => {
 syncServices();
 
 function valid() {
-  const message = form.elements.namedItem('message');
+  const name = form.elements.namedItem('name');
   const email = form.elements.namedItem('email');
+  const message = form.elements.namedItem('message');
+  
+  const nameValid = name.value.trim().length > 0;
+  name.setCustomValidity(nameValid ? '' : 'Please enter your name.');
+  
+  const emailValid = email.value.trim().length > 0 && email.validity.valid;
+  email.setCustomValidity(emailValid ? '' : 'Please enter a valid email address.');
+  
   const messageValid = message.value.trim().length >= 10;
   message.setCustomValidity(messageValid ? '' : 'Tell us a little more. Please enter at least 10 characters.');
-  [message, email].forEach(input => input.toggleAttribute('aria-invalid', false));
+  
+  [name, email, message].forEach(input => input.toggleAttribute('aria-invalid', false));
+  
   if (form.checkValidity()) return true;
-  const invalid = !email.validity.valid ? email : message;
+  
+  const invalid = !name.validity.valid ? name : !email.validity.valid ? email : message;
   invalid.setAttribute('aria-invalid', 'true');
-  setStatus(invalid === email ? 'Check the email format, or leave it blank.' : 'Please write at least 10 characters about your project.', 'error');
+  
+  if (invalid === name) setStatus('Please tell us your name.', 'error');
+  else if (invalid === email) setStatus('Please check the email format.', 'error');
+  else setStatus('Please write at least 10 characters about your project.', 'error');
+  
   invalid.focus();
   form.reportValidity();
   return false;
@@ -168,7 +198,9 @@ on(form, 'submit', async event => {
   if (busy || !valid()) return;
   busy = true;
   submit.disabled = true;
-  submit.textContent = 'Opening mail client…';
+  
+  const btnText = submit.querySelector('.button-text');
+  btnText.textContent = 'Opening mail client…';
   
   const text = draft();
   const subject = encodeURIComponent(`Project Brief: ${form.elements.namedItem('name').value.trim() || 'New Inquiry'}`);
@@ -179,7 +211,7 @@ on(form, 'submit', async event => {
   window.setTimeout(() => {
     busy = false;
     submit.disabled = false;
-    submit.textContent = 'Send brief';
+    btnText.textContent = 'Send brief';
   }, 1000);
 });
 
