@@ -14,6 +14,16 @@
     <link rel="preload" href="/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <!-- CSS loads independently: the static composition survives disabled/failed JavaScript. -->
     <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "PAU5E",
+      "description": "Brand, web, and social for founders and growing businesses. Made with intention.",
+      "url": "http://127.0.0.1:5173",
+      "logo": "http://127.0.0.1:5173/pauselogo.jpeg"
+    }
+    </script>
     <title>PAU5E — Pause with purpose.</title>
   </head>
   <body>
@@ -130,7 +140,7 @@
             <h2 class="section-heading" id="contact-heading">Tell us what you’re building.</h2>
             <p>Make a useful first note. Send it directly to our team below.</p>
           </div>
-          <form class="inquiry-form" id="brief-form">
+          <form class="inquiry-form" id="brief-form" toolname="submitProjectBrief" tooldescription="Submit a project brief to PAU5E for brand, web, or social media services.">
             <fieldset id="brief-fields" disabled>
               <legend class="visually-hidden">Draft your brief</legend>
               <div class="form-field"><label for="brief-name">Your name</label><input id="brief-name" name="name" required autocomplete="name" maxlength="120" /></div>

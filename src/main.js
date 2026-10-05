@@ -158,6 +158,86 @@ serviceButtons.forEach(button => on(button, 'click', () => {
 }));
 syncServices();
 
+// Animate FAQ Accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  const summary = item.querySelector('summary');
+  const content = item.querySelector('p');
+  
+  let isAnimating = false;
+  
+  on(summary, 'click', e => {
+    e.preventDefault();
+    if (isAnimating) return;
+    
+    const isOpen = item.hasAttribute('open');
+    isAnimating = true;
+    
+    if (!isOpen) {
+      const startHeight = item.offsetHeight;
+      item.setAttribute('open', '');
+      const targetHeight = item.offsetHeight;
+      
+      item.style.height = `${startHeight}px`;
+      item.style.overflow = 'hidden';
+      item.style.transition = 'height 200ms var(--ease-out)';
+      
+      content.style.opacity = '0';
+      content.style.transition = 'opacity 200ms var(--ease-out)';
+      
+      // Force layout
+      item.offsetHeight;
+      
+      item.style.height = `${targetHeight}px`;
+      content.style.opacity = '1';
+      
+      const cleanup = (ev) => {
+        if (ev.propertyName !== 'height') return;
+        item.style.height = '';
+        item.style.overflow = '';
+        item.style.transition = '';
+        content.style.transition = '';
+        content.style.opacity = '';
+        isAnimating = false;
+        item.removeEventListener('transitionend', cleanup);
+      };
+      item.addEventListener('transitionend', cleanup);
+    } else {
+      item.classList.add('closing');
+      const startHeight = item.offsetHeight;
+      item.removeAttribute('open');
+      const targetHeight = item.offsetHeight;
+      item.setAttribute('open', '');
+      
+      item.style.height = `${startHeight}px`;
+      item.style.overflow = 'hidden';
+      item.style.transition = 'height 200ms var(--ease-out)';
+      
+      content.style.opacity = '1';
+      content.style.transition = 'opacity 150ms ease';
+      
+      // Force layout
+      item.offsetHeight;
+      
+      item.style.height = `${targetHeight}px`;
+      content.style.opacity = '0';
+      
+      const cleanup = (ev) => {
+        if (ev.propertyName !== 'height') return;
+        item.removeAttribute('open');
+        item.classList.remove('closing');
+        item.style.height = '';
+        item.style.overflow = '';
+        item.style.transition = '';
+        content.style.transition = '';
+        content.style.opacity = '';
+        isAnimating = false;
+        item.removeEventListener('transitionend', cleanup);
+      };
+      item.addEventListener('transitionend', cleanup);
+    }
+  });
+});
+
 function valid() {
   const name = form.elements.namedItem('name');
   const email = form.elements.namedItem('email');

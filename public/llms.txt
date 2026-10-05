@@ -1,0 +1,10 @@
+# PAU5E Creative Studio
+
+> Brand, web, and social for founders and growing businesses. Made with intention.
+
+PAU5E is a creative studio for founders and growing businesses. Before choosing a look, a channel, or another thing to make, we ask why. Clear thinking makes room for work with a point of view.
+
+## Links
+
+- [Home](http://127.0.0.1:5173/) - The main landing page outlining our services and philosophy.
+- [Brand Guidelines](http://127.0.0.1:5173/docs/brand-guidelines.md) - Our official brand and style guardrails.

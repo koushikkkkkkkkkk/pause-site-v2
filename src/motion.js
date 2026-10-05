@@ -37,8 +37,20 @@ export function createMotion() {
           gsap.from('.brand-five', { rotation: -18, yPercent: -10, duration: .85, ease: 'power3.out', clearProps: 'transform' });
         }
 
-        // Brief row entrances never conceal functional controls or replay on scroll back.
-        document.querySelectorAll('.service-title, .method-step h3, [data-reveal]').forEach(element => {
+        // Group staggered entrances for lists
+        document.querySelectorAll('.service-list, .method-list, .faq-list').forEach(list => {
+          if (seen.has(list)) return;
+          const items = Array.from(list.children);
+          gsap.fromTo(items, { y: 16, opacity: 0 }, {
+            y: 0, opacity: 1, duration: 0.4, ease: 'power3.out', stagger: 0.08,
+            immediateRender: false, clearProps: 'transform,opacity',
+            onComplete: () => seen.add(list),
+            scrollTrigger: { trigger: list, start: 'top 90%', once: true },
+          });
+        });
+
+        // Other individual reveals
+        document.querySelectorAll('[data-reveal]').forEach(element => {
           if (seen.has(element)) return;
           gsap.fromTo(element, { y: 16, opacity: .6 }, {
             y: 0, opacity: 1, duration: .6, ease: 'power3.out',

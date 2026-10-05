@@ -144,10 +144,10 @@ p { text-wrap: pretty; }
 .service-description { grid-column: 2; max-width: 45ch; margin: 0; font-size: 18px; line-height: 28px; color: var(--muted); }
 .service-select { display: none; }
 .js .service-select { display: inline-flex; grid-column: 3; grid-row: 1 / span 2; justify-self: end; align-self: center; align-items: center; justify-content: center; gap: 8px; }
-.service-select, .download-brief { position: relative; overflow: hidden; min-height: 44px; background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9999px; padding: 8px 20px; color: var(--text); font-size: 14px; }
-.service-select::before { content: ''; position: absolute; inset: 0; background-color: var(--light-red); opacity: 0; transform: scale(0.95); transition: transform 250ms var(--ease-out), opacity 250ms ease; border-radius: 9999px; z-index: 0; }
-.service-select .selection-label { position: relative; z-index: 1; transition: color 250ms ease; }
-.service-select::after { content: '+'; font-size: 20px; margin-left: 4px; opacity: 0.6; font-weight: 300; transition: transform 300ms var(--ease-out), opacity 300ms ease, color 250ms ease; display: inline-block; vertical-align: middle; position: relative; z-index: 1; }
+.service-select, .download-brief { position: relative; overflow: hidden; min-height: 44px; background-color: rgba(255, 255, 255, 0.02); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9999px; padding: 8px 20px; color: var(--text); font-size: 14px; }
+.service-select::before { content: ''; position: absolute; inset: 0; background-color: var(--light-red); opacity: 0; transform: scale(0.95); transition: transform 160ms var(--ease-out), opacity 160ms ease; border-radius: 9999px; z-index: 0; }
+.service-select .selection-label { position: relative; z-index: 1; transition: color 160ms ease; }
+.service-select::after { content: '+'; font-size: 20px; margin-left: 4px; opacity: 0.6; font-weight: 300; transition: transform 160ms var(--ease-out), opacity 160ms ease, color 160ms ease; display: inline-block; vertical-align: middle; position: relative; z-index: 1; }
 .service-select[aria-pressed='true'] { border-color: var(--light-red); }
 .service-select[aria-pressed='true']::before { opacity: 1; transform: scale(1); }
 .service-select[aria-pressed='true'] .selection-label, .service-select[aria-pressed='true']::after { color: #fff; }
@@ -167,8 +167,8 @@ p { text-wrap: pretty; }
 .faq-item { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 44px; font-size: 18px; line-height: 28px; list-style: none; cursor: pointer; }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: '+'; flex-shrink: 0; color: var(--light-red); font-size: 24px; }
-.faq-item[open] summary::after { content: '−'; }
+.faq-item summary::after { content: '+'; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; font-weight: 300; flex-shrink: 0; color: var(--light-red); font-size: 32px; transition: transform 250ms var(--ease-out), color 160ms ease; }
+.faq-item[open]:not(.closing) summary::after { transform: rotate(45deg); }
 .faq-item p { margin: 16px 32px 8px 0; font-size: 16px; line-height: 24px; color: var(--muted); max-width: 60ch; }
 
 .contact { border-bottom: 1px solid var(--line); }
@@ -204,12 +204,13 @@ p { text-wrap: pretty; }
 .site-footer p, .site-footer small { margin: 0; color: var(--muted); font-size: 14px; line-height: 22px; }
 .footer-wordmark { grid-column: 1/-1; margin-top: 24px; font-size: clamp(80px, 23vw, 350px); line-height: .95; letter-spacing: -.075em; font-weight: 600; user-select: none; }
 
-.button, .service-select, .download-brief, .nav-links a, .nav-stroke { transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out); }
+.button, .service-select, .download-brief, .nav-links a, .nav-stroke { transition: transform 160ms var(--ease-out), opacity 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
 .button:active, .service-select:active, .download-brief:active { transform: scale(.98); }
 @media (hover: hover) and (pointer: fine) {
   .nav-links a:hover { opacity: .75; }
+  .nav-links a:active { transform: scale(.97); }
   .button:not(:disabled):hover { transform: translateY(-2px); }
-  .service-select:hover, .download-brief:not(:disabled):hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
+  .service-select:hover, .download-brief:not(:disabled):hover { background-color: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
 }
 
 @media (max-width: 1100px) {
