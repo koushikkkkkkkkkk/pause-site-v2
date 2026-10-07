@@ -12,6 +12,8 @@ export function createMotion() {
   let suspended = false;
   const seen = new WeakSet();
   const events = new AbortController();
+  const temporaryTargets = new Set();
+  let initialHashAligned = false;
   const on = (target, name, handler) => target.addEventListener(name, handler, { signal: events.signal });
 
   function start() {
@@ -113,24 +115,38 @@ export function createMotion() {
       };
     });
     ScrollTrigger.refresh();
+    if (!initialHashAligned && location.hash) {
+      initialHashAligned = true;
+      const destination = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (destination) destination.scrollIntoView({ behavior: 'instant' });
+    }
   }
 
   // Native anchor/focus semantics stay intact, including skip links and deep links.
   on(document, 'click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (link && !event.defaultPrevented) {
-      if (lenis) {
-        event.preventDefault();
-        lenis.scrollTo(link.hash, { duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-      } else {
-        // Fallback for mobile/non-lenis
-        const destination = document.getElementById(link.hash.slice(1));
-        if (destination) {
-          event.preventDefault();
-          destination.scrollIntoView({ behavior: 'smooth' });
-        }
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.hasAttribute('download') || link.target && link.target !== '_self') return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+    const destination = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!destination) return;
+    if (event.detail === 0 || link.classList.contains('skip-link')) {
+      if (!destination.hasAttribute('tabindex')) {
+        destination.setAttribute('tabindex', '-1');
+        temporaryTargets.add(destination);
+        on(destination, 'blur', () => { destination.removeAttribute('tabindex'); temporaryTargets.delete(destination); });
       }
+      destination.focus({ preventScroll: true });
     }
+    // Native handling owns mobile/reduced-motion hashes and browser traversal.
+    if (!lenis) return;
+    event.preventDefault();
+    if (location.hash !== url.hash) {
+      history.pushState(null, '', url.hash);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+    const offset = -(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) - (parseFloat(getComputedStyle(destination).scrollMarginTop) || 0);
+    lenis.scrollTo(destination, { offset, duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
   });
   on(window, 'pagehide', () => { suspended = true; media?.revert(); });
   on(window, 'pageshow', event => { if (event.persisted || suspended) { suspended = false; start(); } });
@@ -138,5 +154,5 @@ export function createMotion() {
   document.fonts?.ready.then(() => { if (!disposed && !suspended) ScrollTrigger.refresh(); });
 
   start();
-  return () => { disposed = true; events.abort(); media?.revert(); };
+  return () => { disposed = true; events.abort(); media?.revert(); temporaryTargets.forEach(target => target.removeAttribute('tabindex')); };
 }

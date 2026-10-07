@@ -1,0 +1,27 @@
+{
+  "source": "Actual initial audit tool output in this session; normalized summary, not the original raw Lighthouse report",
+  "date": "2026-10-07",
+  "lighthouseVersion": "13.5.0",
+  "mobile": {
+    "performance": 89,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcpMs": 1664.8385,
+    "cls": 0.2235722964763062,
+    "tbtMs": 0
+  },
+  "desktopViewport": {
+    "performance": 83,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcpMs": 2553.55125,
+    "cls": 0,
+    "tbtMs": 0
+  },
+  "lint": { "jsErrors": 3, "htmlErrors": 2, "cssErrors": 0 },
+  "axeViolations": { "desktop": 0, "mobile": 0 },
+  "additionalLighthouseFinding": "label-content-name-mismatch: three service selection buttons",
+  "runtimeTestBaseline": { "unitPassed": 3, "browserPassed": 16 }
+}

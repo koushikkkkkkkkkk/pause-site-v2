@@ -40,7 +40,7 @@ These lines are editorial defaults, not claims of measurable client outcomes. Do
 - **Supporting line:** “Brand, web, and social built with intention for founders and growing businesses.”
 - **Service labels:** “Brand & strategy” / “Web design” / “Social media marketing.” Explain each in plain language when space allows; do not reduce the entire offer to the acronym “SMM.”
 - **Primary action:** “Tell us what you're building.” Secondary wording: “Start a conversation.” The goal is a simple project inquiry, not an imposed booking funnel.
-- **Proof at launch:** point of view, the actual offer, a candid intended process, and an easy way to reach the studio. State proposals as proposals; never suggest they are a long-established operating history.
+- **Proof:** point of view, the actual offer, a candid process, and an easy way to reach the studio. The founder requested removal of all draft/pre-launch wording. State the current process directly without inventing operating history, results or years of experience.
 
 **Never fabricate:** clients, testimonials, case studies, staff, founder biographies, awards, results, years of experience, locations, numbers, or partner logos. Do not show the minimal existing work if the founder does not want it public. If concept work is later approved, label it clearly as self-initiated.
 
@@ -76,7 +76,7 @@ Use ink/paper as the dominant pair; red should feel like a decision, not a coati
 
 ### Wordmark & typography
 
-- Navigation now uses a floating dark translucent capsule, per the founder's Apple-style liquid-glass request: backdrop blur, subtle edge highlights, rounded touch targets, and a matching mobile dropdown. Keep the hero composition unchanged. Reduced-transparency and high-contrast preferences get solid surfaces.
+- Navigation uses a floating transparent dark glass capsule, per the founder's Apple-style request: backdrop blur, subtle edge highlights, rounded touch targets, and a matching mobile dropdown. One inner capsule moves to clicked/hash-selected links and remeasures on resize. Keep the hero composition unchanged. Reduced-transparency/high-contrast preferences get solid surfaces; reduced motion moves the selection without tweening.
 - The founder supplied `public/pauselogo.jpeg` and initially approved it as a working asset, then rejected displaying it as a square hero panel. Preserve the original, but use a live **PAU5E** masthead with a red displaced `5` on the website. This is an art-directed web treatment, not a newly approved final logo system.
 - The current site uses self-hosted **Geist** variable for display, body, and controls; the earlier Archivo/DM Sans proposal was not adopted. Its SIL Open Font License is retained in `public/fonts/OFL.txt`.
 - Set large, confident headings with deliberate line breaks; avoid narrow columns that turn a hero into six lines. Use body copy around 16–20px with comfortable line height and a readable measure. Small uppercase labels may organize a page, but they must not carry essential information alone.
@@ -94,7 +94,9 @@ Use ink/paper as the dominant pair; red should feel like a decision, not a coati
 
 The site must answer, in order: **Who is PAU5E? What does it do? Why this way? How do I start?** The three service pillars should be easy to distinguish and equally visible. A simple contact path should be present from the first screen and again at the end. With no approved public portfolio, do not build a “Selected work” section containing invented projects or empty placeholders; a thoughtful studio story and honest service/process explanation are stronger.
 
-The intended engagement rhythm is **listen → define → make → refine**. Present this as how PAU5E proposes to work, not as a documented historical method. Do not add a price table or availability promise until the founder approves actual packages and capacity.
+The engagement rhythm is **listen → define → make → refine**. Present the current process confidently, without the rejected “proposed” language or unsubstantiated historical claims. Do not add a price table or availability promise until the founder approves actual packages and capacity.
+
+Current project configuration uses `https://www.pau5e.in/`, verified as the final HTTPS host after an apex redirect, and `PAU5EMediaADMIN@gmail.com`, preserved as the independent public email fallback. The founder supplied a Google Form and requested backend submission instead of opening email. “Send brief” now posts to a validating Vercel function; report a recorded response only when Google confirms acceptance, never imply email-notification/inbox delivery. Deployment and a controlled live receipt test remain separate verification steps; see `docs/form-backend.md`. Homepage metadata/discovery files are indexable and must consistently use the final canonical origin. Unverified social profiles are omitted from structured data.
 
 Before publishing any version, check: Can a new visitor name the three services after a glance? Does the work feel bold without feeling exclusionary? Is each major visual/motion choice purposeful? Is every factual claim supported? Can someone start a conversation easily on mobile and keyboard?
 

@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
 
 // Isolated headless testing of the local app, not an attached desktop/browser session.
 test.beforeEach(async ({ context }) => {
@@ -148,29 +147,37 @@ test('desktop scroll has distinct start, midpoint and resolved states', async ({
   expect(Number(await page.locator('.noise-line').first().evaluate(el => getComputedStyle(el).opacity))).toBeGreaterThan(.8);
 });
 
-test('desktop anchors do not disable navigation; brief selections copy and download locally', async ({ page }) => {
+test('desktop navigation and backend brief validate before posting complete services', async ({ page }) => {
+  const submissions = [];
+  await page.route('**/api/submit-brief', async route => {
+    submissions.push(route.request().postDataJSON());
+    await route.fulfill({ json: { ok: true, message: 'Your brief has been recorded. Thank you.' } });
+  });
   await page.goto('/');
   await page.locator('nav a[href="#services"]').click();
   await expect(page.locator('nav')).not.toHaveAttribute('inert', '');
-  await page.getByRole('button', { name: 'Add Web design to brief', exact: true }).click();
-  await page.getByRole('button', { name: 'Add Brand & strategy to brief', exact: true }).click();
+  await page.getByRole('button', { name: 'Add to brief: Web design', exact: true }).click();
+  await page.getByRole('button', { name: 'Add to brief: Brand & strategy', exact: true }).click();
   await expect(page.locator('#selected-services')).toContainText('Web design, Brand & strategy');
-  await page.getByRole('button', { name: 'Remove Brand & strategy from brief', exact: true }).click();
-  await page.locator('#brief-name').fill('John Doe');
-  await page.locator('#brief-email').fill('john@example.com');
+  await page.getByRole('button', { name: 'Added to brief: Brand & strategy', exact: true }).click();
+  await page.locator('#brief-name').fill('Mira');
+  await page.locator('#brief-email').fill('mira@example.test');
   await page.locator('#submit-brief').click();
   await expect(page.locator('#form-status')).toContainText('at least 10 characters');
   await page.locator('#brief-message').fill('We need a thoughtful website for our growing business.');
   await page.locator('#brief-email').fill('not-valid');
   await page.locator('#submit-brief').click();
   await expect(page.locator('#form-status')).toContainText('email format');
-  await page.locator('#brief-email').fill('john@example.com');
+  await page.locator('#brief-email').fill('mira@example.test');
   
-  page.on('dialog', dialog => dialog.accept());
+  expect(submissions).toEqual([]);
   await page.locator('#submit-brief').click();
-  await expect(page.locator('#submit-brief')).toContainText('Opening mail client…');
-  await page.waitForTimeout(1050);
   await expect(page.locator('#submit-brief')).toContainText('Send brief');
+  await expect(page.locator('#submit-brief')).toBeDisabled();
+  await expect(page.locator('#form-status')).toContainText('Your brief has been recorded');
+  await expect(page.locator('#form-status')).not.toContainText(/sent|delivered/i);
+  expect(submissions).toEqual([{ name: 'Mira', email: 'mira@example.test', message: 'We need a thoughtful website for our growing business.', services: ['Web design'], website: '' }]);
+  await expect(page).not.toHaveURL(/^mailto:/);
 });
 
 test('reading sequence and final brief stay visible throughout the production page', async ({ page }, testInfo) => {

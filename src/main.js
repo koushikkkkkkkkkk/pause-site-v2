@@ -1,8 +1,8 @@
 import './style.css';
 import 'lenis/dist/lenis.css';
-import { serializeBrief } from './brief.js';
 import { createMotion } from './motion.js';
 import { createHeroEye } from './hero-eye.js';
+import { createNavIndicator } from './nav-indicator.js';
 
 const events = new AbortController();
 const on = (target, name, handler) => target?.addEventListener(name, handler, { signal: events.signal });
@@ -23,55 +23,14 @@ function setMenu(open, keyboard = false) {
   else nav.removeAttribute('aria-hidden');
 }
 
-// Fluid Nav Indicator (Apple Design)
-const indicator = document.querySelector('.nav-indicator');
-const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-function updateIndicator(anchor) {
-  if (!indicator) return;
-  if (!anchor) {
-    indicator.style.opacity = '0';
-    return;
-  }
-  const rect = anchor.getBoundingClientRect();
-  const parentRect = anchor.parentElement.getBoundingClientRect();
-  indicator.style.width = `${rect.width}px`;
-  indicator.style.transform = `translate3d(${rect.left - parentRect.left}px, 0, 0)`;
-  if (!indicator.style.opacity || indicator.style.opacity === '0') {
-    indicator.style.opacity = '1';
-  }
-}
-
-// Track active sections on scroll
-const sections = navLinks.map(link => {
-  const url = new URL(link.href, location.href);
-  return document.getElementById(url.hash.slice(1));
-}).filter(Boolean);
-
-const observer = new IntersectionObserver((entries) => {
-  // Find the first intersecting section (or the most recently intersected one)
-  const visible = entries.filter(e => e.isIntersecting);
-  if (visible.length) {
-    const activeId = visible[0].target.id;
-    if (activeId === 'top') {
-      updateIndicator(null);
-    } else {
-      const activeLink = navLinks.find(link => new URL(link.href, location.href).hash === `#${activeId}`);
-      updateIndicator(activeLink);
-    }
-  }
-}, { rootMargin: '-40% 0px -60% 0px' });
-
-// Observe sections + the hero section (#top)
-sections.forEach(s => observer.observe(s));
-const topSection = document.getElementById('top');
-if (topSection) observer.observe(topSection);
+// Keep the selected destination stable throughout a smooth-scroll journey.
+const updateIndicator = createNavIndicator(events.signal);
 
 
 on(toggle, 'click', event => setMenu(toggle.getAttribute('aria-expanded') !== 'true', event.detail === 0));
 on(nav, 'click', event => {
   const anchor = event.target.closest('a');
   if (!anchor) return;
-  const wasOpen = mobile.matches && toggle.getAttribute('aria-expanded') === 'true';
   setMenu(false, event.detail === 0);
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || anchor.hasAttribute('download') || anchor.target && anchor.target !== '_self') return;
   const url = new URL(anchor.href, location.href);
@@ -108,7 +67,7 @@ on(document, 'focusin', event => {
 on(mobile, 'change', () => setMenu(false, true));
 setMenu(false, true);
 
-// This is a direct submission to the PAU5E inbox.
+// A receipt is shown only after the endpoint confirms the brief was recorded.
 const form = document.querySelector('#brief-form');
 const fields = document.querySelector('#brief-fields');
 const submit = document.querySelector('#submit-brief');
@@ -117,19 +76,21 @@ const selectedNode = document.querySelector('#selected-services');
 const selected = new Set();
 const serviceButtons = [...document.querySelectorAll('.service-select')];
 const setStatus = (text, state = 'info') => { status.textContent = text; status.dataset.state = state; };
-const draft = () => serializeBrief({
-  name: form.elements.namedItem('name').value,
-  email: form.elements.namedItem('email').value,
-  message: form.elements.namedItem('message').value,
-  services: [...selected],
-});
+let busy = false;
+let recorded = false;
+const clearReceipt = () => {
+  if (busy || !recorded) return;
+  recorded = false;
+  setStatus('');
+  submit.disabled = false;
+};
 
 function syncServices() {
   serviceButtons.forEach(button => {
     const active = selected.has(button.dataset.service);
     button.setAttribute('aria-pressed', String(active));
     button.querySelector('.selection-label').textContent = active ? 'Added to brief' : 'Add to brief';
-    button.setAttribute('aria-label', `${active ? 'Remove' : 'Add'} ${button.dataset.service} ${active ? 'from' : 'to'} brief`);
+    button.setAttribute('aria-label', `${active ? 'Added to brief' : 'Add to brief'}: ${button.dataset.service}`);
   });
   if (selected.size > 0) {
     selectedNode.innerHTML = '';
@@ -151,6 +112,8 @@ function syncServices() {
   }
 }
 serviceButtons.forEach(button => on(button, 'click', () => {
+  if (busy) return;
+  clearReceipt();
   const service = button.dataset.service;
   if (selected.has(service)) selected.delete(service);
   else selected.add(service);
@@ -158,85 +121,7 @@ serviceButtons.forEach(button => on(button, 'click', () => {
 }));
 syncServices();
 
-// Animate FAQ Accordion
-document.querySelectorAll('.faq-item').forEach(item => {
-  const summary = item.querySelector('summary');
-  const content = item.querySelector('p');
-  
-  let isAnimating = false;
-  
-  on(summary, 'click', e => {
-    e.preventDefault();
-    if (isAnimating) return;
-    
-    const isOpen = item.hasAttribute('open');
-    isAnimating = true;
-    
-    if (!isOpen) {
-      const startHeight = item.offsetHeight;
-      item.setAttribute('open', '');
-      const targetHeight = item.offsetHeight;
-      
-      item.style.height = `${startHeight}px`;
-      item.style.overflow = 'hidden';
-      item.style.transition = 'height 200ms var(--ease-out)';
-      
-      content.style.opacity = '0';
-      content.style.transition = 'opacity 200ms var(--ease-out)';
-      
-      // Force layout
-      item.offsetHeight;
-      
-      item.style.height = `${targetHeight}px`;
-      content.style.opacity = '1';
-      
-      const cleanup = (ev) => {
-        if (ev.propertyName !== 'height') return;
-        item.style.height = '';
-        item.style.overflow = '';
-        item.style.transition = '';
-        content.style.transition = '';
-        content.style.opacity = '';
-        isAnimating = false;
-        item.removeEventListener('transitionend', cleanup);
-      };
-      item.addEventListener('transitionend', cleanup);
-    } else {
-      item.classList.add('closing');
-      const startHeight = item.offsetHeight;
-      item.removeAttribute('open');
-      const targetHeight = item.offsetHeight;
-      item.setAttribute('open', '');
-      
-      item.style.height = `${startHeight}px`;
-      item.style.overflow = 'hidden';
-      item.style.transition = 'height 200ms var(--ease-out)';
-      
-      content.style.opacity = '1';
-      content.style.transition = 'opacity 150ms ease';
-      
-      // Force layout
-      item.offsetHeight;
-      
-      item.style.height = `${targetHeight}px`;
-      content.style.opacity = '0';
-      
-      const cleanup = (ev) => {
-        if (ev.propertyName !== 'height') return;
-        item.removeAttribute('open');
-        item.classList.remove('closing');
-        item.style.height = '';
-        item.style.overflow = '';
-        item.style.transition = '';
-        content.style.transition = '';
-        content.style.opacity = '';
-        isAnimating = false;
-        item.removeEventListener('transitionend', cleanup);
-      };
-      item.addEventListener('transitionend', cleanup);
-    }
-  });
-});
+// Native details toggling remains interruptible and works with reduced motion.
 
 function valid() {
   const name = form.elements.namedItem('name');
@@ -246,7 +131,8 @@ function valid() {
   const nameValid = name.value.trim().length > 0;
   name.setCustomValidity(nameValid ? '' : 'Please enter your name.');
   
-  const emailValid = email.value.trim().length > 0 && email.validity.valid;
+  email.setCustomValidity('');
+  const emailValid = email.validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value);
   email.setCustomValidity(emailValid ? '' : 'Please enter a valid email address.');
   
   const messageValid = message.value.trim().length >= 10;
@@ -270,29 +156,66 @@ function valid() {
 on(form, 'input', event => {
   event.target.setCustomValidity?.('');
   event.target.removeAttribute('aria-invalid');
+  clearReceipt();
 });
+on(form, 'change', clearReceipt);
 
-let busy = false;
 on(form, 'submit', async event => {
   event.preventDefault();
-  if (busy || !valid()) return;
+  if (busy || recorded || events.signal.aborted || !valid()) return;
+  // Capture values before disabling the form and its independent service controls.
+  const brief = {
+    name: form.elements.namedItem('name').value,
+    email: form.elements.namedItem('email').value,
+    message: form.elements.namedItem('message').value,
+    services: [...selected],
+    website: form.elements.namedItem('website').value,
+  };
+  const controls = [fields, ...serviceButtons];
+  const disabledStates = controls.map(control => control.disabled);
+  const request = new AbortController();
+  const abortRequest = () => request.abort();
+  events.signal.addEventListener('abort', abortRequest, { once: true });
+  const timeout = window.setTimeout(abortRequest, 15000);
   busy = true;
+  controls.forEach(control => { control.disabled = true; });
   submit.disabled = true;
-  
+  form.setAttribute('aria-busy', 'true');
   const btnText = submit.querySelector('.button-text');
-  btnText.textContent = 'Opening mail client…';
-  
-  const text = draft();
-  const subject = encodeURIComponent(`Project Brief: ${form.elements.namedItem('name').value.trim() || 'New Inquiry'}`);
-  const body = encodeURIComponent(text);
-  window.location.href = `mailto:PAU5EMediaADMIN@gmail.com?subject=${subject}&body=${body}`;
-  
-  setStatus('Brief prepared. Check your email client.', 'info');
-  window.setTimeout(() => {
+  btnText.textContent = 'Sending…';
+  setStatus('Sending your brief…');
+  const uncertain = 'Your brief may have been received, but we could not confirm it. Check with us by direct email before resubmitting.';
+  try {
+    const response = await fetch('/api/submit-brief', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(brief),
+      signal: request.signal,
+    });
+    const payload = await response.json();
+    if (events.signal.aborted) return;
+    if (response.ok && payload?.ok === true) {
+      recorded = true;
+      setStatus('Your brief has been recorded. Thank you.', 'success');
+    } else if (payload?.errorCode === 'SUBMISSION_UNCONFIRMED') {
+      setStatus(uncertain, 'error');
+    } else if (response.status !== 504 && payload?.ok === false && typeof payload.errorCode === 'string' && typeof payload.message === 'string' && payload.message.trim()) {
+      setStatus(payload.message, 'error');
+    } else {
+      setStatus(uncertain, 'error');
+    }
+  } catch {
+    if (!events.signal.aborted) setStatus(uncertain, 'error');
+  } finally {
+    window.clearTimeout(timeout);
+    events.signal.removeEventListener('abort', abortRequest);
     busy = false;
-    submit.disabled = false;
+    form.setAttribute('aria-busy', 'false');
+    controls.forEach((control, i) => { control.disabled = disabledStates[i]; });
+    submit.disabled = recorded || events.signal.aborted;
+    if (events.signal.aborted) fields.disabled = true;
     btnText.textContent = 'Send brief';
-  }, 1000);
+  }
 });
 
 // Enhance only once event handlers exist. Disabled HTML is the no-JS safety net.
@@ -305,7 +228,11 @@ const destroyHeroEye = createHeroEye();
 
 if (import.meta.hot) import.meta.hot.dispose(() => {
   events.abort();
+  fields.disabled = submit.disabled = true;
+  form.noValidate = false;
+  submit.querySelector('.button-text').textContent = 'Send brief';
   destroyMotion();
+  destroyHeroEye();
   html.classList.remove('js');
   nav.removeAttribute('inert');
   nav.removeAttribute('aria-hidden');

@@ -1,30 +1,97 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.pau5e.in/" />
     <meta name="theme-color" content="#181818" />
-    <meta name="description" content="PAU5E is a creative studio for founders and growing businesses. Brand, web, and social made with intention." />
-    <meta property="og:title" content="PAU5E — Pause with purpose." />
-    <meta property="og:description" content="Brand, web, and social for founders and growing businesses. Made with intention." />
+    <meta name="description" content="PAU5E is a creative studio for founders and growing businesses, bringing intention to brand strategy, web design, and social media marketing." />
+    <meta property="og:title" content="PAU5E | Brand Strategy, Web Design &amp; Social Media Marketing" />
+    <meta property="og:description" content="A creative studio for founders and growing businesses. Brand strategy, web design, and social media marketing made with intention." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/pauselogo.jpeg" />
+    <meta property="og:site_name" content="PAU5E" />
+    <meta property="og:url" content="https://www.pau5e.in/" />
+    <meta property="og:image" content="https://www.pau5e.in/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PAU5E — Brand, web, and social. Made with intention." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PAU5E | Brand Strategy, Web Design &amp; Social Media Marketing" />
+    <meta name="twitter:description" content="A creative studio for founders and growing businesses. Brand strategy, web design, and social media marketing made with intention." />
+    <meta name="twitter:image" content="https://www.pau5e.in/social-card.png" />
+    <meta name="twitter:image:alt" content="PAU5E — Brand, web, and social. Made with intention." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add('js-capable');</script>
     <!-- CSS loads independently: the static composition survives disabled/failed JavaScript. -->
     <link rel="stylesheet" href="/src/style.css" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "PAU5E",
-      "description": "Brand, web, and social for founders and growing businesses. Made with intention.",
-      "url": "http://127.0.0.1:5173",
-      "logo": "http://127.0.0.1:5173/pauselogo.jpeg"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.pau5e.in/#organization",
+          "name": "PAU5E",
+          "url": "https://www.pau5e.in/",
+          "email": "PAU5EMediaADMIN@gmail.com",
+          "description": "A creative studio for founders and growing businesses offering brand & strategy, web design, and social media marketing."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.pau5e.in/#website",
+          "name": "PAU5E",
+          "url": "https://www.pau5e.in/",
+          "publisher": { "@id": "https://www.pau5e.in/#organization" },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://www.pau5e.in/#webpage",
+          "url": "https://www.pau5e.in/",
+          "name": "PAU5E | Brand Strategy, Web Design & Social Media Marketing",
+          "description": "PAU5E is a creative studio for founders and growing businesses, bringing intention to brand strategy, web design, and social media marketing.",
+          "isPartOf": { "@id": "https://www.pau5e.in/#website" },
+          "about": { "@id": "https://www.pau5e.in/#organization" },
+          "mainEntity": [
+            { "@id": "https://www.pau5e.in/#brand-strategy" },
+            { "@id": "https://www.pau5e.in/#web-design" },
+            { "@id": "https://www.pau5e.in/#social-media-marketing" }
+          ],
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.pau5e.in/#brand-strategy",
+          "name": "Brand & strategy",
+          "serviceType": "Brand & strategy",
+          "url": "https://www.pau5e.in/#services",
+          "description": "Find the idea, voice, and direction that make your business recognisable for the right reasons.",
+          "provider": { "@id": "https://www.pau5e.in/#organization" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.pau5e.in/#web-design",
+          "name": "Web design",
+          "serviceType": "Web design",
+          "url": "https://www.pau5e.in/#services",
+          "description": "Design a website that makes your business and its story clear, with a considered layout and an easy path to get in touch.",
+          "provider": { "@id": "https://www.pau5e.in/#organization" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.pau5e.in/#social-media-marketing",
+          "name": "Social media marketing",
+          "serviceType": "Social media marketing",
+          "url": "https://www.pau5e.in/#services",
+          "description": "Bring a clear, consistent brand voice to social media, guided by your audience and business goals.",
+          "provider": { "@id": "https://www.pau5e.in/#organization" }
+        }
+      ]
     }
     </script>
-    <title>PAU5E — Pause with purpose.</title>
+    <title>PAU5E | Brand Strategy, Web Design &amp; Social Media Marketing</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -47,7 +114,7 @@
     <main id="main" tabindex="-1">
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-eye" aria-hidden="true">
-          <img class="hero-eye-image" id="hero-eye-image" src="/eye-still.png" data-animated-src="/eyeani.gif" data-still-src="/eye-still.png" width="600" height="338" alt="" decoding="async" />
+          <img class="hero-eye-image" id="hero-eye-image" src="/eye-still.png" data-animated-src="/eyeani.gif" data-still-src="/eye-still.png" width="600" height="338" alt="" decoding="async" fetchpriority="high" loading="eager" />
         </div>
         <div class="hero-inner">
           <p class="hero-meta eyebrow">Creative studio. Brand / Web / Social.</p>
@@ -67,8 +134,8 @@
       </section>
 
       <section class="intro section-shell" id="studio" aria-labelledby="intro-title">
-        <h2 class="intro-title" id="intro-title">Not more for the sake of more.</h2>
-        <p class="intro-copy">Before choosing a look, a channel, or another thing to make, we ask why. Clear thinking makes room for work with a point of view.</p>
+        <h2 class="intro-title" id="intro-title">What is PAU5E?</h2>
+        <p class="intro-copy"><strong>PAU5E is a creative studio that brings intention to brand, web, and social so ambitious businesses can move forward with clarity.</strong> Before choosing a look, a channel, or another thing to make, we ask why. Clear thinking makes room for work with a point of view.</p>
       </section>
 
       <section class="pause-section" id="philosophy" aria-labelledby="pause-title">
@@ -97,12 +164,12 @@
           </article>
           <article class="service-row">
             <span class="service-no">02</span><h3 class="service-title">Web design</h3>
-            <p class="service-description">Shape a digital presence that makes your story clear and gives people a reason to stay.</p>
+            <p class="service-description">Design a website that makes your business and its story clear, with a considered layout and an easy path to get in touch.</p>
             <button class="service-select" type="button" data-service="Web design" aria-pressed="false"><span class="selection-label">Add to brief</span></button>
           </article>
           <article class="service-row">
             <span class="service-no">03</span><h3 class="service-title">Social media marketing</h3>
-            <p class="service-description">Bring a coherent point of view to the places where your audience meets your brand.</p>
+            <p class="service-description">Bring a clear, consistent brand voice to social media, guided by your audience and business goals.</p>
             <button class="service-select" type="button" data-service="Social media marketing" aria-pressed="false"><span class="selection-label">Add to brief</span></button>
           </article>
         </div>
@@ -111,7 +178,7 @@
       <section class="method section-shell" id="approach" aria-labelledby="method-heading">
         <div class="method-heading">
           <h2 class="section-heading" id="method-heading">Listen first.<br />Make with purpose.</h2>
-          <p>Our proposed rhythm. A conversation, a clear direction, and the space to make it better together.</p>
+          <p>Our rhythm. A conversation, a clear direction, and the space to make it better together.</p>
         </div>
         <div class="method-list">
           <article class="method-step"><span class="step-index">01</span><h3>Listen</h3><p>Understand what matters to you and the people you’re here for.</p></article>
@@ -127,9 +194,9 @@
           <details class="faq-item"><summary>Who is PAU5E for?</summary><p>Founders and growing businesses who want thoughtful creative work grounded in a real goal.</p></details>
           <details class="faq-item"><summary>Do we need all three services?</summary><p>No. Each is an equal route into a conversation about what your project needs.</p></details>
           <details class="faq-item"><summary>What does social media marketing include?</summary><p>That depends on the brief. We would agree on specific deliverables and boundaries before work begins.</p></details>
-          <details class="faq-item"><summary>Do you have packages or prices?</summary><p>Not yet. Scope and pricing need a conversation about your goals and the work involved.</p></details>
-          <details class="faq-item"><summary>What does the process look like?</summary><p>Our proposed rhythm is listen, define, make, refine. The shape of the work comes from your brief.</p></details>
-          <details class="faq-item"><summary>How can I get in touch?</summary><p>Fill out the project brief below, and it will be sent directly to our inbox.</p></details>
+          <details class="faq-item"><summary>Do you have packages or prices?</summary><p>Scope and pricing are shaped around your goals and the work involved.</p></details>
+          <details class="faq-item"><summary>What does the process look like?</summary><p>Our rhythm is listen, define, make, refine. The shape of the work comes from your brief.</p></details>
+          <details class="faq-item"><summary>How can I get in touch?</summary><p>Use the form below to send us your project brief, or email <a href="mailto:PAU5EMediaADMIN@gmail.com">PAU5EMediaADMIN@gmail.com</a>.</p></details>
         </div>
       </section>
 
@@ -138,14 +205,17 @@
           <div class="contact-copy">
             <p class="eyebrow">Over to you.</p>
             <h2 class="section-heading" id="contact-heading">Tell us what you’re building.</h2>
-            <p>Make a useful first note. Send it directly to our team below.</p>
+            <p>Use the form below to send us your project brief, or email us directly. Share your project, goals, and what you need.</p>
+            <p><a href="mailto:PAU5EMediaADMIN@gmail.com">PAU5EMediaADMIN@gmail.com</a></p>
           </div>
-          <form class="inquiry-form" id="brief-form" toolname="submitProjectBrief" tooldescription="Submit a project brief to PAU5E for brand, web, or social media services.">
+          <form class="inquiry-form" id="brief-form">
             <fieldset id="brief-fields" disabled>
-              <legend class="visually-hidden">Draft your brief</legend>
-              <div class="form-field"><label for="brief-name">Your name</label><input id="brief-name" name="name" required autocomplete="name" maxlength="120" /></div>
+              <legend class="visually-hidden">Your project brief</legend>
+              <div class="form-field"><label for="brief-name">Your name</label><input id="brief-name" name="name" type="text" required autocomplete="name" maxlength="120" /></div>
               <div class="form-field"><label for="brief-email">Your email</label><input id="brief-email" name="email" type="email" required autocomplete="email" maxlength="254" /></div>
               <div class="form-field"><label for="brief-message">What are you building?</label><textarea id="brief-message" name="message" required minlength="10" maxlength="4000" rows="6" aria-describedby="form-status"></textarea></div>
+              <!-- Honeypot: leave out of the visitor's normal tab and reading flow. -->
+              <div class="form-field visually-hidden" aria-hidden="true"><label for="brief-website">Website</label><input id="brief-website" name="website" type="text" autocomplete="off" tabindex="-1" /></div>
             </fieldset>
             <div id="selected-services" role="status" aria-live="polite" class="selected-services-container">
               <p class="empty-services">No services selected. You can choose them above.</p>
@@ -155,7 +225,7 @@
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="button-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            <noscript>This form requires JavaScript.</noscript>
+            <noscript><p>Email your project and goals to <a href="mailto:PAU5EMediaADMIN@gmail.com">PAU5EMediaADMIN@gmail.com</a> to start a conversation.</p></noscript>
           </form>
         </div>
       </section>

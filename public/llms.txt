@@ -1,10 +1,24 @@
 # PAU5E Creative Studio
 
-> Brand, web, and social for founders and growing businesses. Made with intention.
+> PAU5E is a creative studio for founders and growing businesses offering brand & strategy, web design, and social media marketing.
 
 PAU5E is a creative studio for founders and growing businesses. Before choosing a look, a channel, or another thing to make, we ask why. Clear thinking makes room for work with a point of view.
 
-## Links
+## Services
 
-- [Home](http://127.0.0.1:5173/) - The main landing page outlining our services and philosophy.
-- [Brand Guidelines](http://127.0.0.1:5173/docs/brand-guidelines.md) - Our official brand and style guardrails.
+- Brand & strategy: the idea, voice, and direction of a business.
+- Web design: a considered website that communicates the business clearly.
+- Social media marketing: a consistent brand voice guided by audience and business goals.
+
+Scope and pricing are shaped around the goals and work involved.
+
+## Public pages
+
+- [Home](https://www.pau5e.in/) - Studio introduction and project inquiry.
+- [Services](https://www.pau5e.in/#services) - The three service pillars.
+- [Approach](https://www.pau5e.in/#approach) - Listen, define, make, refine.
+- [Contact](https://www.pau5e.in/#contact) - Submit a project brief or contact the studio by email.
+
+## Contact
+
+- [Email PAU5E](mailto:PAU5EMediaADMIN@gmail.com)

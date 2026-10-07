@@ -1,0 +1,23 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "PAU5E",
+    "description": "Brand, web, and social for founders and growing businesses. Made with intention.",
+    "url": "https://pau5e.in",
+    "logo": "https://pau5e.in/pauselogo.jpeg",
+    "image": [
+      "https://pau5e.in/pauselogo.jpeg"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/company/pau5e",
+      "https://twitter.com/pau5e"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PAU5E",
+    "url": "https://pau5e.in"
+  }
+]

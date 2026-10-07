@@ -1,52 +1,44 @@
 # Full Website SEO Audit
-Domain: 127.0.0.1
-Score: 85/100
+Domain: 127.0.0.1 (Local)
+Score: 75/100
 Business Type: Agency
 
 ## Executive Summary
-Overall, the single-page Agency site performs very well in core content quality, but lacks important AI and Agentic Search readiness signals. The site is a static SPA (Vite), resulting in a catch-all 200 response for unknown routes, which breaks Lighthouse and Agentic crawler validation for missing files.
+The Agency site performs well in core content quality, technical rendering, and AI/Agentic Search readiness. The previous issues regarding SPA 404 handling, `llms.txt`, and WebMCP annotations have been successfully resolved. However, a critical indexation blocker was found in the `<head>` that will prevent the site from appearing in search engines if deployed to production.
 
 ### Top Findings
-1. `llms.txt` missing or returning 200 catch-all
-2. Agentic Resource Discovery (`ai-catalog.json`) returning 200 catch-all
-3. Unknown URLs return 200 instead of 404 (soft 404 issue)
+1. **CRITICAL**: The homepage contains a `<meta name="robots" content="noindex, nofollow" />` tag.
+2. Previously reported soft-404 issues are resolved (`appType: 'mpa'` configured in Vite).
+3. `llms.txt` is present and correctly formatted.
+4. WebMCP declarative annotations are present on the `brief-form`.
 
 ### Quick Wins
-1. Configure dev server / host to return real 404s for unknown routes
-2. Add an explicitly configured `llms.txt` at the root
-3. Annotate `brief-form` for declarative WebMCP
+1. Remove or update the `noindex, nofollow` robots meta tag before pushing to production to ensure search engines can index the site.
 
-## Technical SEO (Score: 90)
+## Technical SEO (Score: 70)
 **What Works:**
 - Primary content is present without JavaScript (Server-rendered/static).
-- `robots.txt` is reachable (returns 200).
+- Dev server returns proper 404s for unknown routes (no more soft-404s).
+- Preloading is configured correctly for primary fonts.
 
 **Findings:**
-- **Unknown URLs return a real 404** *(Severity: High)*
-  Unknown paths return 200. Crawlers see soft 404s, and Lighthouse fails `llms-txt` and `ard-schema` on the catch-all page.
-  *Recommendation:* Serve a real 404 for paths that do not exist.
+- **Robots Meta Tag Blocking Indexation** *(Severity: Critical)*
+  The `<meta name="robots" content="noindex, nofollow" />` tag explicitly tells all search engine crawlers not to index the page and not to follow any links. While acceptable for a local development environment, this must be changed to `index, follow` (or removed entirely) for production.
+  *Recommendation:* Change to `<meta name="robots" content="index, follow" />`.
 
-## Content Quality (Score: 80)
+## Content Quality (Score: 85)
 **What Works:**
 - Zero filler content detected.
-- Zero AI pattern score detected (Human-written content).
+- Very high information density; human-written quality is exceptional.
+- Descriptive and concise meta description is present.
 
 **Findings:**
-- **Content Quality Metrics** *(Severity: Info)*
-  Information density: 0.299, Repetition score: 17, Overall Quality: 80.
-  *Recommendation:* Maintain the current high standard of human-written content.
+- *(None. Maintain the current high standard of human-written content.)*
 
-## AI Search Readiness (Score: 60)
+## AI Search Readiness (Score: 90)
 **What Works:**
-- `robots.txt` user-agents are configured cleanly.
+- `llms.txt` is available at the root and formatted correctly, providing excellent context for LLM crawlers.
+- `brief-form` includes WebMCP declarative annotations (`toolname` and `tooldescription`).
 
 **Findings:**
-- **llms.txt follows the Lighthouse rules** *(Severity: High)*
-  The host answers `/llms.txt` with an HTML page and status 200 (a catch-all). Lighthouse counts that as a failed audit.
-  *Recommendation:* Return a real 404 or publish a real `llms.txt`.
-- **ai-catalog.json (Agentic Resource Discovery)** *(Severity: High)*
-  `/.well-known/ai-catalog.json` returns an HTML page with status 200 (a catch-all).
-  *Recommendation:* Return a real 404 for unknown paths.
-- **Forms annotated for declarative WebMCP** *(Severity: Medium)*
-  1 form is unannotated (`brief-form`).
-  *Recommendation:* Annotate only forms that are safe for an agent to submit with `toolname` and `tooldescription`.
+- *(None. The site is well-prepared for Agentic Resource Discovery.)*
