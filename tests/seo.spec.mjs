@@ -27,7 +27,7 @@ test('raw production HTML contains complete consistent SEO and factual schema', 
     expect(node).not.toHaveProperty('aggregateRating');
     if (node.provider) expect(ids).toContain(node.provider['@id']);
   }
-  expect(graph[0].email).toBe('PAU5EMediaADMIN@gmail.com');
+  expect(graph[0].email).toBe('savar@pau5e.in');
 });
 
 test('crawler files use production URLs; missing paths are not homepage soft 404s', async ({ request }) => {

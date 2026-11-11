@@ -87,7 +87,7 @@
               "@id": "https://www.pau5e.in/#organization",
               "name": "PAU5E",
               "url": "https://www.pau5e.in/",
-              "email": "PAU5EMediaADMIN@gmail.com",
+              "email": "savar@pau5e.in",
               "description": "A creative studio for founders and growing businesses offering brand & strategy, web design, and social media marketing."
             },
             {
@@ -308,7 +308,7 @@
               "@id": "https://www.pau5e.in/#organization",
               "name": "PAU5E",
               "url": "https://www.pau5e.in/",
-              "email": "PAU5EMediaADMIN@gmail.com",
+              "email": "savar@pau5e.in",
               "description": "A creative studio for founders and growing businesses offering brand & strategy, web design, and social media marketing."
             },
             {
@@ -446,7 +446,7 @@
     "/llms.txt": {
       "status": 200,
       "contentType": "text/plain",
-      "body": "# PAU5E Creative Studio\n\n> PAU5E is a creative studio for founders and growing businesses offering brand & strategy, web design, and social media marketing.\n\nPAU5E is a creative studio for founders and growing businesses. Before choosing a look, a channel, or another thing to make, we ask why. Clear thinking makes room for work with a point of view.\n\n## Services\n\n- Brand & strategy: the idea, voice, and direction of a business.\n- Web design: a considered website that communicates the business clearly.\n- Social media marketing: a consistent brand voice guided by audience and business goals.\n\nScope and pricing are shaped around the goals and work involved.\n\n## Public pages\n\n- [Home](https://www.pau5e.in/) - Studio introduction and project inquiry.\n- [Services](https://www.pau5e.in/#services) - The three service pillars.\n- [Approach](https://www.pau5e.in/#approach) - Listen, define, make, refine.\n- [Contact](https://www.pau5e.in/#contact) - Email or complete a brief to continue in an email app.\n\n## Contact\n\n- [Email PAU5E](mailto:PAU5EMediaADMIN@gmail.com)\n"
+      "body": "# PAU5E Creative Studio\n\n> PAU5E is a creative studio for founders and growing businesses offering brand & strategy, web design, and social media marketing.\n\nPAU5E is a creative studio for founders and growing businesses. Before choosing a look, a channel, or another thing to make, we ask why. Clear thinking makes room for work with a point of view.\n\n## Services\n\n- Brand & strategy: the idea, voice, and direction of a business.\n- Web design: a considered website that communicates the business clearly.\n- Social media marketing: a consistent brand voice guided by audience and business goals.\n\nScope and pricing are shaped around the goals and work involved.\n\n## Public pages\n\n- [Home](https://www.pau5e.in/) - Studio introduction and project inquiry.\n- [Services](https://www.pau5e.in/#services) - The three service pillars.\n- [Approach](https://www.pau5e.in/#approach) - Listen, define, make, refine.\n- [Contact](https://www.pau5e.in/#contact) - Email or complete a brief to continue in an email app.\n\n## Contact\n\n- [Email PAU5E](mailto:savar@pau5e.in)\n"
     },
     "/llms-full.txt": {
       "status": 404,
