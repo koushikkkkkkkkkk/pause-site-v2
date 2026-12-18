@@ -1,0 +1,79 @@
+/* PAU5E v2 — Design Tokens
+ * Palette: True Cinema Black + Warm Halide Bone + AA Signal Crimson (#eb382d >= 4.76:1)
+ * Type: Bricolage Grotesque (display) + Instrument Sans (editorial & UI) + Space Mono (slate/timecode)
+ */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('./fonts/bricolage-grotesque-1.woff2') format('woff2');
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('./fonts/instrument-sans-1.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('./fonts/space-mono-400-1.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('./fonts/space-mono-700-2.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core Palette — True Black + Halide Bone + AA Signal Crimson */
+  --bg-void: #000000;
+  --bg-surface: #0d0d0c;
+  --ink-bone: #ede6d8;
+  --ink-hover: #f5efe4;
+  --ink-eyebrow: rgba(237, 230, 216, 0.92);
+  --ink-dim: #8c857b;
+  --red-signal: #eb382d;
+  --rule: rgba(237, 230, 216, 0.14);
+  --rule-strong: rgba(237, 230, 216, 0.28);
+  --scrim-deep: rgba(0, 0, 0, 0.92);
+  --scrim-edge: rgba(0, 0, 0, 0.8);
+  --scrim-mid: rgba(0, 0, 0, 0.58);
+  --scrim-soft: rgba(0, 0, 0, 0.14);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-text: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Typographic Role Tokens (Dark-Surface Calibrated) */
+  --track-display: -0.025em;
+  --track-heading: -0.02em;
+  --track-body: 0.005em;
+  --track-mono: 0.05em;
+  --text-meta: clamp(0.8rem, 0.9vw, 0.88rem);
+
+  /* Layout & Fluid Curves */
+  --wrap: min(1680px, 100%);
+  --gutter: clamp(1.25rem, 3vw, 3rem);
+  --section-pad: clamp(6.5rem, 12vw, 11.5rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --t-press: 100ms;
+  --t-ui: 150ms;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-dim: #c6bfb3;
+    --rule: rgba(237, 230, 216, 0.36);
+    --rule-strong: rgba(237, 230, 216, 0.56);
+  }
+}

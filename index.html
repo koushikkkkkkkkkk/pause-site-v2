@@ -1,241 +1,1683 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.pau5e.in/" />
-    <meta name="theme-color" content="#181818" />
-    <meta name="description" content="PAU5E is a creative studio for founders and growing businesses, bringing intention to brand strategy, web design, and social media marketing." />
-    <meta property="og:title" content="PAU5E | Brand Strategy, Web Design &amp; Social Media Marketing" />
-    <meta property="og:description" content="A creative studio for founders and growing businesses. Brand strategy, web design, and social media marketing made with intention." />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="PAU5E" />
-    <meta property="og:url" content="https://www.pau5e.in/" />
-    <meta property="og:image" content="https://www.pau5e.in/social-card.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="PAU5E — Brand, web, and social. Made with intention." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PAU5E | Brand Strategy, Web Design &amp; Social Media Marketing" />
-    <meta name="twitter:description" content="A creative studio for founders and growing businesses. Brand strategy, web design, and social media marketing made with intention." />
-    <meta name="twitter:image" content="https://www.pau5e.in/social-card.png" />
-    <meta name="twitter:image:alt" content="PAU5E — Brand, web, and social. Made with intention." />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <script>document.documentElement.classList.add('js-capable');</script>
-    <!-- CSS loads independently: the static composition survives disabled/failed JavaScript. -->
-    <link rel="stylesheet" href="/src/style.css" />
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://www.pau5e.in/#organization",
-          "name": "PAU5E",
-          "url": "https://www.pau5e.in/",
-          "email": "savar@pau5e.in",
-          "description": "A creative studio for founders and growing businesses offering brand & strategy, web design, and social media marketing."
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://www.pau5e.in/#website",
-          "name": "PAU5E",
-          "url": "https://www.pau5e.in/",
-          "publisher": { "@id": "https://www.pau5e.in/#organization" },
-          "inLanguage": "en"
-        },
-        {
-          "@type": "WebPage",
-          "@id": "https://www.pau5e.in/#webpage",
-          "url": "https://www.pau5e.in/",
-          "name": "PAU5E | Brand Strategy, Web Design & Social Media Marketing",
-          "description": "PAU5E is a creative studio for founders and growing businesses, bringing intention to brand strategy, web design, and social media marketing.",
-          "isPartOf": { "@id": "https://www.pau5e.in/#website" },
-          "about": { "@id": "https://www.pau5e.in/#organization" },
-          "mainEntity": [
-            { "@id": "https://www.pau5e.in/#brand-strategy" },
-            { "@id": "https://www.pau5e.in/#web-design" },
-            { "@id": "https://www.pau5e.in/#social-media-marketing" }
-          ],
-          "inLanguage": "en"
-        },
-        {
-          "@type": "Service",
-          "@id": "https://www.pau5e.in/#brand-strategy",
-          "name": "Brand & strategy",
-          "serviceType": "Brand & strategy",
-          "url": "https://www.pau5e.in/#services",
-          "description": "Find the idea, voice, and direction that make your business recognisable for the right reasons.",
-          "provider": { "@id": "https://www.pau5e.in/#organization" }
-        },
-        {
-          "@type": "Service",
-          "@id": "https://www.pau5e.in/#web-design",
-          "name": "Web design",
-          "serviceType": "Web design",
-          "url": "https://www.pau5e.in/#services",
-          "description": "Design a website that makes your business and its story clear, with a considered layout and an easy path to get in touch.",
-          "provider": { "@id": "https://www.pau5e.in/#organization" }
-        },
-        {
-          "@type": "Service",
-          "@id": "https://www.pau5e.in/#social-media-marketing",
-          "name": "Social media marketing",
-          "serviceType": "Social media marketing",
-          "url": "https://www.pau5e.in/#services",
-          "description": "Bring a clear, consistent brand voice to social media, guided by your audience and business goals.",
-          "provider": { "@id": "https://www.pau5e.in/#organization" }
-        }
-      ]
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PAU5E — founder films &amp; the builder generation</title>
+  <meta name="description" content="A Bangalore studio making launch films, founder stories, and a docuseries about India's builder generation." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="preload" href="./fonts/bricolage-grotesque-1.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/instrument-sans-1.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./tokens.css" />
+  <script>document.documentElement.classList.add('js-anim');</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      background: var(--bg-void);
+      color: var(--ink-bone);
+      caret-color: var(--red-signal);
+      scrollbar-color: var(--rule-strong) var(--bg-void);
+      scrollbar-width: thin;
+      scroll-behavior: smooth;
+      scroll-padding-block-start: 2rem;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    </script>
-    <title>PAU5E | Brand Strategy, Web Design &amp; Social Media Marketing</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="#top" aria-label="PAU5E, back to top">PAU<span class="brand-mark">5</span>E</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-          <span class="nav-label">Menu</span><span class="nav-stroke" aria-hidden="true"></span><span class="nav-stroke" aria-hidden="true"></span>
-        </button>
-        <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
-          <div class="nav-indicator" aria-hidden="true"></div>
-          <a href="#services">What we do</a>
-          <a href="#approach">Our approach</a>
-          <a href="#faq">Questions</a>
-          <a class="nav-cta" href="#contact">Tell us what you’re building</a>
-        </nav>
-      </div>
-    </header>
+    ::selection { background: var(--red-signal); color: var(--bg-void); }
+    body {
+      background: var(--bg-void);
+      color: var(--ink-bone);
+      font-family: var(--font-text);
+      font-size: 1.125rem;
+      font-weight: 500;
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+    a, button, summary { color: inherit; -webkit-tap-highlight-color: transparent; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--red-signal); outline-offset: 3px; }
 
-    <main id="main" tabindex="-1">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-eye" aria-hidden="true">
-          <img class="hero-eye-image" id="hero-eye-image" src="/eye-still.png" data-animated-src="/eyeani.gif" data-still-src="/eye-still.png" width="600" height="338" alt="" decoding="async" fetchpriority="high" loading="eager" />
-        </div>
-        <div class="hero-inner">
-          <p class="hero-meta eyebrow">Creative studio. Brand / Web / Social.</p>
-          <div class="hero-wordmark" aria-hidden="true">
-            <span class="brand-letter">P</span><span class="brand-letter">A</span><span class="brand-letter">U</span><span class="brand-letter brand-five">5</span><span class="brand-letter">E</span>
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--red-signal); color: var(--bg-void);
+      padding: 0.75rem 1.25rem; font-weight: 700; z-index: 200;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    /* CLEAN ATMOS EDITORIAL HEADER (zero dividing line; follows briefly then scrolls away) */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+      height: 64px;
+      padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+      display: flex; align-items: center; justify-content: space-between;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Invisible layout slot for measuring exact docked top-left coordinates */
+    .brand-anchor {
+      display: inline-block;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.45rem;
+      line-height: 0.84;
+      letter-spacing: -0.03em;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      user-select: none;
+    }
+
+    /* Single continuous physical logo — GPU-promoted so scaling never hints/jitters */
+    .hero-mark {
+      position: fixed; top: 0; left: 0; z-index: 85;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(5.2rem, 30vw, 42rem);
+      line-height: 0.84;
+      letter-spacing: -0.04em;
+      color: var(--ink-bone);
+      pointer-events: none;
+      transform-origin: center center;
+      transform: translate3d(max(1.25rem, 3vw), 1.5vh, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .hero-mark span,
+    .brand-anchor span,
+    .bigword span {
+      display: inline-block;
+      color: var(--red-signal);
+      transform: rotate(40deg) translate(0.01em, -0.045em);
+      transform-origin: 50% 54%;
+      margin-inline: -0.02em 0.02em;
+    }
+    .hero-mark::after { content: ""; position: absolute; inset: -14px -8px; pointer-events: none; }
+    body.is-docked .hero-mark { pointer-events: auto; }
+    body.is-docked .hero-mark::after { pointer-events: auto; }
+
+    .header-nav {
+      display: flex; align-items: center; gap: clamp(0.65rem, 2.2vw, 2.25rem);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s linear 260ms;
+    }
+    body.is-docked .header-nav {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s;
+    }
+    .header-nav a {
+      text-decoration: none;
+      font-family: var(--font-editorial);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-dim);
+      min-height: 44px; min-width: 44px;
+      padding: 0 0.35rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      position: relative;
+      transition: color var(--t-ui) var(--ease-out), opacity var(--t-press) ease-out;
+    }
+    .header-nav a:active { opacity: 0.7; }
+    @media (hover: hover) {
+      .header-nav a:hover { color: var(--ink-bone); }
+    }
+    .header-nav a.nav-pitch { color: var(--ink-bone); }
+    .header-nav a.nav-pitch::after {
+      content: ""; position: absolute; left: 0.35rem; right: 0.35rem; bottom: 8px;
+      height: 1.5px; background: var(--red-signal);
+    }
+
+    /* SHARED TYPOGRAPHY */
+    .wrap {
+      width: var(--wrap); margin: 0 auto;
+      padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+    }
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    h3 {
+      font-family: var(--font-editorial);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
+    p, h1, h2, h3, summary { overflow-wrap: break-word; }
+    p { text-wrap: pretty; }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--red-signal);
+      color: var(--bg-void);
+      padding: 1rem 1.55rem 1rem 1.75rem;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      border: 1.5px solid var(--red-signal);
+      transition: background var(--t-ui) var(--ease-out), color var(--t-ui) var(--ease-out), transform var(--t-press) ease-out;
+      cursor: pointer;
+    }
+    @media (hover: hover) {
+      .cta-btn:hover { background: transparent; color: var(--ink-bone); }
+    }
+    .cta-btn:not(:disabled):active { transform: scale(0.97); }
+    .cta-btn:disabled { opacity: 0.55; cursor: progress; }
+
+    /* 1. HERO (ATMOS-STYLE LOADING DOCK -> STRICT POST-ARRIVAL REVEAL + ARCHIVAL EYE PLATE) */
+    .hero-runway {
+      position: relative;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-sticky {
+      position: relative;
+      min-height: 100vh; min-height: 100dvh;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+
+    /* Full-bleed monumental halftone/archival eye canvas behind Hero copy (reveals ONLY after PAU5E docks) */
+    .hero-eye-plate {
+      position: absolute; inset: 0; z-index: 1;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--bg-void);
+      pointer-events: none;
+    }
+    .js-anim .hero-eye-plate {
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 720ms var(--ease-out), transform 820ms var(--ease-out), visibility 0s linear 720ms;
+    }
+    .js-anim body.is-hero-visible .hero-eye-plate {
+      visibility: visible;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 720ms var(--ease-out), transform 820ms var(--ease-out), visibility 0s;
+    }
+    .hero-eye-plate::after {
+      content: "";
+      position: absolute; inset: 0;
+      box-shadow: inset 0 0 110px 44px var(--bg-void);
+      background:
+        linear-gradient(to right,  var(--bg-void) 0%, var(--scrim-edge) 3.5%, transparent 11%),
+        linear-gradient(to left,   var(--bg-void) 0%, var(--scrim-edge) 3.5%, transparent 11%),
+        linear-gradient(to bottom, var(--bg-void) 0%, var(--scrim-edge) 5%,   transparent 16%),
+        linear-gradient(to top,
+          var(--bg-void) 0%,
+          var(--scrim-deep) 7%,
+          var(--scrim-mid) 36%,
+          var(--scrim-soft) 72%,
+          var(--bg-void) 100%
+        );
+      pointer-events: none;
+    }
+    .hero-eye-zoom {
+      position: relative;
+      width: 100%; height: 100%;
+    }
+    .js-anim body.is-hero-visible .hero-eye-zoom {
+      animation: eyeBreathe 14s ease-in-out infinite alternate;
+    }
+    @keyframes eyeBreathe {
+      from { transform: scale(1); }
+      to   { transform: scale(1.045); }
+    }
+    .hero-eye-stack {
+      position: relative;
+      width: 100%; height: 100%;
+      will-change: transform;
+    }
+    .hero-eye-plate .eye-frame {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 50%;
+      filter: contrast(1.06) brightness(0.72);
+      display: block;
+      opacity: 0;
+    }
+    .hero-eye-plate .eye-frame.is-active {
+      opacity: 1;
+      animation: eyeLensIn 560ms var(--ease-out) both;
+    }
+    @keyframes eyeLensIn {
+      from { transform: scale(1.07); }
+      to   { transform: scale(1); }
+    }
+
+    .hero-stage {
+      position: relative; z-index: 3;
+      width: 100%;
+      padding-block: 6rem clamp(2.25rem, 5vh, 3.75rem);
+      padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+    }
+    .hero-eyebrow {
+      font-family: var(--font-editorial);
+      font-size: 0.98rem; font-weight: 600;
+      color: var(--ink-eyebrow);
+      text-shadow: 0 2px 14px var(--scrim-deep);
+      margin-bottom: 0.85rem;
+    }
+    .hero-stage h1 {
+      font-size: clamp(2.8rem, 7.6vw, 7.2rem);
+      line-height: 0.93;
+      max-width: 17ch;
+      text-shadow: 0 4px 28px var(--scrim-deep);
+    }
+    .hero-bottom {
+      margin-top: clamp(1.35rem, 3vh, 2.25rem);
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--rule);
+      display: grid; grid-template-columns: minmax(0, 1.45fr) auto; gap: 3rem; align-items: end;
+    }
+    .hero-sub {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.1rem, 1.9vw, 1.42rem);
+      font-weight: 500;
+      color: var(--ink-bone);
+      max-width: 56ch;
+      line-height: 1.48;
+      letter-spacing: var(--track-body);
+      text-shadow: 0 2px 16px var(--scrim-deep);
+    }
+    .hero-foot-row {
+      margin-top: 0.85rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .hero-footnote {
+      font-family: var(--font-mono);
+      font-size: var(--text-meta);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-dim);
+      letter-spacing: var(--track-mono);
+    }
+    .eye-cycle-btn {
+      background: transparent; border: 1px solid var(--rule); color: var(--ink-dim);
+      min-height: 44px; min-width: 44px; padding: 0 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; font-variant-numeric: tabular-nums;
+      letter-spacing: var(--track-mono); cursor: pointer;
+      transition: border-color var(--t-ui) var(--ease-out), color var(--t-ui) var(--ease-out), transform var(--t-press) ease-out;
+    }
+    @media (hover: hover) {
+      .eye-cycle-btn:hover { border-color: var(--red-signal); color: var(--ink-bone); }
+    }
+    .eye-cycle-btn:active { transform: scale(0.97); }
+
+    /* Strict sequential lock: ZERO hero text until PAU5E reaches corner, then rises upward with it */
+    .js-anim .hero-stage {
+      visibility: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 72px, 0);
+      transition: opacity 600ms var(--ease-out), transform 620ms var(--ease-out), visibility 0s linear 600ms;
+    }
+    .js-anim body.is-hero-visible .hero-stage {
+      visibility: visible;
+      pointer-events: auto;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 600ms var(--ease-out), transform 620ms var(--ease-out), visibility 0s;
+    }
+
+    /* 2. PAUSE CUT */
+    .pause-band {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(7rem, 13.5vw, 12.5rem) 0;
+      overflow: hidden;
+    }
+    .pause-stage {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center;
+    }
+    .noise-word {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 11.5vw, 9.8rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+    }
+    .pause-bars { display: flex; gap: clamp(0.8rem, 2vw, 1.5rem); align-items: center; }
+    .pause-bars span {
+      display: block;
+      width: clamp(18px, 2.8vw, 32px);
+      height: clamp(92px, 18vw, 230px);
+      background: var(--red-signal);
+    }
+
+    /* 3. THESIS (SPACIOUS ASYMMETRIC SPLIT) */
+    .thesis-band {
+      padding: var(--section-pad) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sticky-split {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: start;
+    }
+    .sticky-col { position: sticky; top: 6rem; }
+    .sticky-col h2 { max-width: 14ch; }
+    .thesis-body {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.25rem, 2.15vw, 1.72rem);
+      font-weight: 500;
+      line-height: 1.54;
+      letter-spacing: var(--track-body);
+      color: var(--ink-dim);
+      max-width: 48ch;
+    }
+
+    /* 4. ABOUT (BREATHING EDITORIAL STATEMENT) */
+    .about-band {
+      background: var(--bg-surface);
+      padding: var(--section-pad) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .about-copy {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.45rem, 3vw, 2.65rem);
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      max-width: 44ch;
+    }
+
+    /* 5. SERVICES (CTHDRL x OBYS HORIZONTAL REEL >= 860px) */
+    .services-band { border-bottom: 1px solid var(--rule); }
+    .services-header {
+      width: var(--wrap); margin: 0 auto;
+      padding: clamp(5.5rem, 9.5vw, 8.5rem) var(--gutter) 3rem;
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .services-tabs { display: flex; gap: 1.75rem; }
+    .srv-tab {
+      background: transparent; border: 0; min-height: 44px; padding: 0.45rem 0;
+      display: inline-flex; align-items: center;
+      font-family: var(--font-editorial);
+      font-size: 0.95rem; font-weight: 600; color: var(--ink-dim); cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), opacity var(--t-press) ease-out;
+    }
+    .srv-tab:active { opacity: 0.72; }
+    @media (hover: hover) {
+      .srv-tab:hover { color: var(--ink-bone); border-bottom-color: var(--red-signal); }
+    }
+    .srv-tab.is-active { color: var(--ink-bone); border-bottom-color: var(--red-signal); }
+
+    @media (min-width: 860px) {
+      .reel-track { height: 270vh; position: relative; }
+      .reel-sticky {
+        position: sticky; top: 0; height: 100vh; height: 100dvh;
+        width: 100%;
+        overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .reel-strip { display: flex; width: 300%; flex: 1; min-height: 0; will-change: transform; }
+      .srv-slide {
+        width: calc(100% / 3); flex: 0 0 calc(100% / 3); min-width: 0; height: 100%;
+        padding: clamp(2.4rem, 5vh, 4.5rem) var(--gutter);
+        border-top: 1px solid var(--rule);
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .reel-footer {
+        border-top: 1px solid var(--rule);
+        padding: 1rem var(--gutter);
+        display: flex; justify-content: flex-start; align-items: center; gap: 1rem;
+        font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; letter-spacing: var(--track-mono); font-variant-numeric: tabular-nums; color: var(--ink-dim);
+      }
+    }
+    @media (max-width: 859px) {
+      .services-tabs, .reel-footer { display: none; }
+      .reel-strip { display: grid; }
+      .srv-slide { padding: 2.75rem var(--gutter); border-top: 1px solid var(--rule); display: grid; gap: 1.35rem; }
+    }
+
+    .srv-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .srv-num { font-family: var(--font-mono); font-size: clamp(1.3rem, 2.5vw, 1.85rem); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--red-signal); }
+    .srv-tag { font-family: var(--font-editorial); font-size: 0.95rem; font-weight: 600; color: var(--ink-dim); }
+    .srv-title { font-family: var(--font-display); font-size: clamp(2rem, 4.2vw, 3.75rem); font-weight: 700; line-height: 1.02; letter-spacing: var(--track-heading); max-width: 22ch; margin: 0.75rem 0 1rem; }
+    .srv-desc { font-family: var(--font-editorial); font-size: clamp(1.12rem, 1.9vw, 1.48rem); color: var(--ink-dim); max-width: 52ch; line-height: 1.5; letter-spacing: var(--track-body); }
+    .srv-actions { margin-top: 1.75rem; }
+    .srv-pick {
+      background: transparent; border: 1.5px solid var(--rule-strong); color: var(--ink-bone);
+      padding: 0.8rem 1.3rem; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: background var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), color var(--t-ui) var(--ease-out), transform var(--t-press) ease-out;
+    }
+    @media (hover: hover) {
+      .srv-pick:hover { background: var(--red-signal); border-color: var(--red-signal); color: var(--bg-void); }
+    }
+    .srv-pick[aria-pressed="true"] { background: var(--red-signal); border-color: var(--red-signal); color: var(--bg-void); }
+    .srv-pick:not(:disabled):active { transform: scale(0.97); }
+    .srv-counter { font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; letter-spacing: var(--track-mono); font-variant-numeric: tabular-nums; color: var(--ink-dim); }
+
+    /* 6. WORK (INTERACTIVE ARCHIVAL PREVIEW MONITOR + SLATE STAGE) */
+    .work-band {
+      background: var(--bg-void);
+      padding: var(--section-pad) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .work-grid {
+      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center;
+    }
+    .work-band h2 { max-width: 14ch; margin-bottom: 1.5rem; }
+    .work-body {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.12rem, 1.85vw, 1.42rem);
+      color: var(--ink-dim);
+      max-width: 46ch;
+      line-height: 1.56;
+      letter-spacing: var(--track-body);
+    }
+    .monitor-frame {
+      border: 1.5px solid var(--rule-strong);
+      background: var(--bg-surface);
+    }
+    .monitor-screen {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-void);
+      outline: 1px solid oklch(1 0 0 / 0.1);
+      outline-offset: -1px;
+    }
+    .monitor-screen img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: contrast(1.15) grayscale(1);
+      opacity: 0.72;
+      display: block;
+      transition: opacity 220ms var(--ease-out);
+    }
+    .monitor-frame.is-slated .monitor-screen img { opacity: 0.14; }
+    .slate-block {
+      border-top: 1px solid var(--rule);
+      background: var(--bg-void);
+      border-inline-start: 3px solid var(--red-signal);
+      color: var(--ink-bone);
+      padding: 1rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: clamp(0.8rem, 1.35vw, 0.95rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+    .monitor-bar {
+      border-top: 1px solid var(--rule);
+      padding: 0.85rem 1.1rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .monitor-btn {
+      background: transparent; border: 1.5px solid var(--rule-strong); color: var(--ink-bone);
+      min-height: 44px; min-width: 44px; padding: 0 0.95rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      white-space: nowrap; flex-shrink: 0;
+      cursor: pointer;
+      transition: background var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), color var(--t-ui) var(--ease-out), transform var(--t-press) ease-out;
+    }
+    @media (hover: hover) {
+      .monitor-btn:hover { background: var(--red-signal); border-color: var(--red-signal); color: var(--bg-void); }
+    }
+    .monitor-btn:not(:disabled):active { transform: scale(0.97); }
+    .monitor-caption { font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; letter-spacing: var(--track-mono); color: var(--ink-dim); }
+
+    /* 7. RHYTHM */
+    .rhythm-band {
+      background: var(--bg-surface);
+      padding: var(--section-pad) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .rhythm-band h2 { margin-bottom: 4rem; max-width: 18ch; }
+    .rhythm-rows { border-top: 1px solid var(--rule-strong); }
+    .rhythm-row {
+      display: grid; grid-template-columns: 88px 260px minmax(0, 1fr); gap: 1.5rem; align-items: baseline;
+      padding: clamp(2rem, 3.8vw, 3rem) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .rhythm-idx { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--red-signal); }
+    .rhythm-row h3 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 700; letter-spacing: var(--track-heading); }
+    .rhythm-row p { font-family: var(--font-editorial); font-size: 1.12rem; line-height: 1.54; letter-spacing: var(--track-body); color: var(--ink-dim); max-width: 54ch; }
+
+    /* 8. FAQ */
+    .faq-band { padding: var(--section-pad) 0; border-bottom: 1px solid var(--rule); }
+    .faq-band h2 { margin-bottom: 3.5rem; }
+    .faq-list { border-top: 1px solid var(--rule-strong); }
+    .faq-item { border-bottom: 1px solid var(--rule); }
+    .faq-item summary {
+      list-style: none; padding: 2.1rem 0; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+      font-family: var(--font-editorial); font-size: clamp(1.2rem, 2.1vw, 1.6rem); font-weight: 600;
+      transition: color var(--t-ui) var(--ease-out);
+    }
+    @media (hover: hover) {
+      .faq-item summary:hover { color: var(--ink-hover); }
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+"; font-family: var(--font-mono); color: var(--red-signal); font-size: 1.35rem; flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { padding-bottom: 2.1rem; font-size: 1.08rem; line-height: 1.56; letter-spacing: var(--track-body); color: var(--ink-dim); max-width: 62ch; }
+    .faq-item[open] p { animation: faqReveal 180ms var(--ease-out) both; }
+    @keyframes faqReveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* 9. CONTACT / PITCH FORM + FOOTER */
+    .contact-band {
+      background: var(--bg-surface);
+      padding: var(--section-pad) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; }
+    .contact-lead { font-family: var(--font-editorial); font-size: clamp(1.12rem, 1.8vw, 1.38rem); color: var(--ink-dim); max-width: 42ch; margin: 1.25rem 0; }
+    .email-fallback { font-weight: 600; color: var(--ink-bone); text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 0.22em; }
+
+    .pitch-form { display: grid; gap: 1.25rem; }
+    .pitch-fields { border: 0; display: grid; gap: 1.15rem; }
+    .field { display: grid; gap: 0.45rem; }
+    .field label { font-size: 0.9rem; font-weight: 600; color: var(--ink-dim); }
+    .field input, .field textarea {
+      width: 100%; background: var(--bg-void); color: var(--ink-bone);
+      border: 1.5px solid var(--rule-strong); padding: 0.95rem 1rem;
+      font-family: var(--font-text); font-size: 1.05rem;
+      transition: border-color var(--t-ui) var(--ease-out);
+    }
+    @media (hover: hover) {
+      .field input:hover, .field textarea:hover { border-color: var(--ink-dim); }
+    }
+    .field input:focus, .field textarea:focus,
+    .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--red-signal); outline: none; }
+    .form-picks { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .form-pick {
+      background: transparent; border: 1.5px solid var(--rule-strong); color: var(--ink-bone);
+      min-height: 44px; min-width: 44px; padding: 0 0.95rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: background var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), color var(--t-ui) var(--ease-out), transform var(--t-press) ease-out;
+    }
+    @media (hover: hover) {
+      .form-pick:hover { background: var(--red-signal); border-color: var(--red-signal); color: var(--bg-void); }
+    }
+    .form-pick[aria-pressed="true"] { background: var(--red-signal); border-color: var(--red-signal); color: var(--bg-void); }
+    .form-pick:not(:disabled):active { transform: scale(0.97); }
+    .selected-bar {
+      font-size: 0.9rem; color: var(--ink-dim);
+      padding: 0.65rem 0.95rem; border-inline-start: 2px solid var(--red-signal); background: var(--bg-void);
+      transition: opacity var(--t-ui) var(--ease-out);
+    }
+    .selected-bar.is-flash { opacity: 0.55; }
+    .form-status { font-size: 0.95rem; min-height: 1.4em; color: var(--ink-bone); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    footer { padding: clamp(6.5rem, 11.5vw, 10rem) 0 3.5rem; }
+    .footer-top { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+    .footer-lead { font-family: var(--font-editorial); font-size: clamp(1.38rem, 2.7vw, 2.15rem); font-weight: 600; max-width: 44ch; line-height: 1.24; }
+    .bigword {
+      position: relative;
+      width: 100%;
+      margin: 3.5rem 0 1.75rem;
+      user-select: none;
+    }
+    .footer-logo-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .footer-meta {
+      padding-top: 1.25rem; border-top: 1px solid var(--rule);
+      font-size: 0.92rem; font-variant-numeric: tabular-nums; color: var(--ink-dim);
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+    }
+    .email-fallback, .footer-meta a {
+      color: var(--ink-bone); text-decoration-thickness: from-font; text-underline-offset: 0.22em;
+      min-height: 44px; display: inline-flex; align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-bottom, .sticky-split, .work-grid, .contact-grid, .rhythm-row { grid-template-columns: minmax(0, 1fr); }
+      .sticky-col { position: static; }
+      .rhythm-row { gap: 0.45rem; }
+    }
+    @media (max-width: 640px) {
+      .hero-eye-plate .eye-frame { object-position: 50% 50%; }
+    }
+    @media (max-width: 540px) {
+      .header-nav { gap: 0.45rem; }
+      .header-nav a { font-size: 0.86rem; padding-inline: 0.25rem; }
+      .cta-btn { font-size: 0.96rem; padding: 0.95rem 1.1rem 0.95rem 1.2rem; }
+      .pause-stage { grid-template-columns: minmax(0, 1fr); }
+      .pause-bars { display: none; }
+    }
+    @media (max-width: 360px) {
+      .brand-anchor { font-size: 1.22rem; }
+      .header-nav { gap: 0.25rem; }
+      .header-nav a { font-size: 0.78rem; min-width: 38px; padding-inline: 0.2rem; }
+      .header-nav a.nav-pitch::after { left: 0.2rem; right: 0.2rem; }
+      .cta-btn { font-size: 0.86rem; padding: 0.88rem 0.9rem 0.88rem 1rem; white-space: nowrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-mark {
+        top: 22px; left: max(var(--gutter), env(safe-area-inset-left));
+        font-size: 1.45rem; letter-spacing: -0.03em; line-height: 0.84;
+        transform: none !important; pointer-events: auto;
+      }
+      .site-header::before, .header-nav { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+      .js-anim .hero-stage { visibility: visible; pointer-events: auto; opacity: 1; transform: none; }
+      .js-anim .hero-eye-plate { visibility: visible; opacity: 1; transform: none; }
+      .js-anim .hero-eye-zoom, .hero-eye-plate .eye-frame.is-active { animation: none; }
+      .hero-runway { min-height: auto; }
+      .hero-sticky { position: relative; min-height: 82vh; height: auto; padding-top: 6rem; }
+      .reel-track { height: auto; }
+      .reel-sticky { position: relative; height: auto; overflow: visible; }
+      .reel-strip { flex-direction: column; width: 100%; transform: none !important; }
+      .srv-slide { width: 100%; height: auto; }
+      .faq-item[open] p { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <a class="hero-mark" id="heroMark" href="#top" aria-label="PAU5E, back to top" tabindex="-1">PAU<span>5</span>E</a>
+
+  <header class="site-header">
+    <span class="brand-anchor" id="brandAnchor" aria-hidden="true">PAU<span>5</span>E</span>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="#thesis">Thesis</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a class="nav-pitch" href="#contact">Pitch</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 1. HERO (ATMOS-STYLE LOADING DOCK -> FULL-BLEED EYE BACKGROUND + RISING HERO) -->
+    <section class="hero-runway" id="top" aria-labelledby="hero-title">
+      <div class="hero-sticky">
+        <div class="hero-eye-plate" aria-hidden="true">
+          <div class="hero-eye-zoom">
+            <div class="hero-eye-stack" id="heroEyeStack">
+              <img class="eye-frame is-active" src="./assets/ia/eyes/hero-eye-03.png?v=20261218c" alt="" fetchpriority="high" decoding="async" />
+              <img class="eye-frame" data-src="./assets/ia/eyes/hero-eye-01.png?v=20261218c" alt="" decoding="async" />
+              <img class="eye-frame" data-src="./assets/ia/eyes/hero-eye-04.png?v=20261218c" alt="" decoding="async" />
+              <img class="eye-frame" data-src="./assets/ia/eyes/hero-eye-07.png?v=20261218c" alt="" decoding="async" />
+              <img class="eye-frame" data-src="./assets/ia/eyes/hero-eye-02.png?v=20261218c" alt="" decoding="async" />
+              <img class="eye-frame" data-src="./assets/ia/eyes/hero-eye-06.png?v=20261218c" alt="" decoding="async" />
+              <img class="eye-frame" data-src="./assets/ia/eyes/hero-eye-08.png?v=20261218c" alt="" decoding="async" />
+              <img class="eye-frame" data-src="./assets/ia/eyes/hero-eye-05.png?v=20261218c" alt="" decoding="async" />
+            </div>
           </div>
+        </div>
+        <div class="hero-stage" id="heroStage">
+          <p class="hero-eyebrow">Creative studio — Bangalore</p>
+          <h1 id="hero-title">Good work starts with a pause.</h1>
           <div class="hero-bottom">
-            <div class="hero-copy">
-              <h1 class="hero-title" id="hero-title">Good work starts with a <span class="signal-word">pause.</span></h1>
-              <div class="hero-offer">
-                <p class="hero-lede">Brand, web, and social for founders and growing businesses.</p>
-                <div class="hero-actions"><a class="button button-primary" href="#contact">Tell us what you’re building</a></div>
+            <p class="hero-sub">We make films about the people building things — launch films, founder stories, and a series documenting India's builder generation.</p>
+            <a class="cta-btn" href="#contact">Tell us what you're building →</a>
+          </div>
+          <div class="hero-foot-row">
+            <p class="hero-footnote">EP 0 — 12.28.2026 · scroll ↓</p>
+            <button class="eye-cycle-btn" id="eyeCycleBtn" type="button" aria-label="Next backdrop plate (01 of 08)">PLATE 01 / 08</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PAUSE CUT -->
+    <section class="pause-band" id="pauseBand" aria-hidden="true">
+      <div class="wrap pause-stage">
+        <div>
+          <div class="noise-word" data-dir="-1">MORE.</div>
+          <div class="noise-word" data-dir="1">FASTER.</div>
+          <div class="noise-word" data-dir="-1">LOUDER.</div>
+        </div>
+        <div class="pause-bars" id="pauseBars"><span></span><span></span></div>
+      </div>
+    </section>
+
+    <!-- 3. THESIS -->
+    <section class="thesis-band" id="thesis" aria-labelledby="thesis-title">
+      <div class="wrap sticky-split">
+        <div class="sticky-col">
+          <h2 id="thesis-title">We document the builder generation.</h2>
+        </div>
+        <p class="thesis-body">India is building things right now — startups, studios, side projects, one-person companies. Almost none of it is being filmed. PAU5E exists to point the camera at the people doing the work.</p>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT -->
+    <section class="about-band" id="about" aria-label="About PAU5E">
+      <div class="wrap">
+        <p class="about-copy">PAU5E is a film studio for founders. Attention belongs to the people doing the building — not the agencies doing the posting. So we point the camera at the actual work: the build, the process, the launch. Films with a point of view, made about people with one.</p>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES (01–03) -->
+    <section class="services-band" id="services" aria-labelledby="services-title">
+      <div class="services-header">
+        <h2 id="services-title">What we make.</h2>
+        <div class="services-tabs" role="group" aria-label="Jump to service">
+          <button class="srv-tab is-active" type="button" data-slide="0">01 Founder films</button>
+          <button class="srv-tab" type="button" data-slide="1">02 Series</button>
+          <button class="srv-tab" type="button" data-slide="2">03 Brand &amp; web</button>
+        </div>
+      </div>
+
+      <div class="reel-track" id="reelTrack">
+        <div class="reel-sticky">
+          <div class="reel-strip" id="reelStrip">
+            <article class="srv-slide">
+              <div class="srv-meta"><span class="srv-num">01</span><span class="srv-tag">Core</span></div>
+              <div>
+                <h3 class="srv-title">Founder films</h3>
+                <p class="srv-desc">Launch films, product stories, and founder reels that make people care about what you're shipping. Shot lean, edited sharp, delivered in weeks — not months.</p>
+                <div class="srv-actions">
+                  <button class="srv-pick" type="button" data-service="Founder films" aria-pressed="false">Select for pitch</button>
+                </div>
               </div>
-            </div>
+              <p class="srv-counter"><span class="srv-step">01 / 03</span></p>
+            </article>
+
+            <article class="srv-slide">
+              <div class="srv-meta"><span class="srv-num">02</span><span class="srv-tag">Original IP</span></div>
+              <div>
+                <h3 class="srv-title">The builder generation — our series</h3>
+                <p class="srv-desc">Our own docuseries. We sit with the people building India's next things and film the story honestly. It's free to watch. Want your build documented? Tell us what you're building.</p>
+                <div class="srv-actions">
+                  <button class="srv-pick" type="button" data-service="The builder generation — our series" aria-pressed="false">Select for pitch</button>
+                </div>
+              </div>
+              <p class="srv-counter"><span class="srv-step">02 / 03</span></p>
+            </article>
+
+            <article class="srv-slide">
+              <div class="srv-meta"><span class="srv-num">03</span><span class="srv-tag">On request</span></div>
+              <div>
+                <h3 class="srv-title">Brand &amp; web</h3>
+                <p class="srv-desc">The foundation underneath the film — identity, site, and a social presence that matches it. We take these on when the project calls for them.</p>
+                <div class="srv-actions">
+                  <button class="srv-pick" type="button" data-service="Brand &amp; web" aria-pressed="false">Select for pitch</button>
+                </div>
+              </div>
+              <p class="srv-counter"><span class="srv-step">03 / 03</span></p>
+            </article>
+          </div>
+
+          <div class="reel-footer">
+            <span id="reelCount">01 / 03</span>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="intro section-shell" id="studio" aria-labelledby="intro-title">
-        <h2 class="intro-title" id="intro-title">What is PAU5E?</h2>
-        <p class="intro-copy"><strong>PAU5E is a creative studio that brings intention to brand, web, and social so ambitious businesses can move forward with clarity.</strong> Before choosing a look, a channel, or another thing to make, we ask why. Clear thinking makes room for work with a point of view.</p>
-      </section>
-
-      <section class="pause-section" id="philosophy" aria-labelledby="pause-title">
-        <div class="pause-stage">
-          <div class="pause-scene" aria-hidden="true">
-            <div class="noise-line">MORE.</div><div class="noise-line">FASTER.</div><div class="noise-line">LOUDER.</div>
-            <div class="pause-bars"><span class="pause-bar pause-bar--left"></span><span class="pause-bar pause-bar--right"></span></div>
+    <!-- 6. WORK (INTERACTIVE ARCHIVAL PREVIEW MONITOR + SLATE 001) -->
+    <section class="work-band" id="work" aria-labelledby="work-title">
+      <div class="wrap work-grid">
+        <div>
+          <h2 id="work-title">Episode 0 drops on December 28.</h2>
+          <p class="work-body">We're a young studio, so we'll say the honest thing: our portfolio is one film — being shot right now. The best way to judge a studio is to watch it work. So we're publishing everything we make, starting with our own.</p>
+        </div>
+        <div class="monitor-frame" id="workMonitor">
+          <div class="monitor-screen">
+            <img id="workImg" src="./assets/ia/ChelovekskinoapparatomManWithAMovieCamera/Chelovek_s_kino-apparatom.gif" data-anim="./assets/ia/ChelovekskinoapparatomManWithAMovieCamera/Chelovek_s_kino-apparatom.gif" data-still="./assets/ia/HowtheEy1941/HowtheEy1941_000060.jpg" alt="Public domain archival cinema reel preview for PAU5E Episode 0" loading="lazy" />
           </div>
-          <div class="pause-copy">
-            <h2 class="pause-title" id="pause-title">Make room for<br />what matters.</h2>
-            <p class="pause-caption">The point is not to make less. It is to choose what deserves to be made.</p>
+          <div class="slate-block">PAU5E ORIGINALS — SLATE 001 · EPISODE 0 · 12.28.2026 — WATCH THIS SPACE</div>
+          <div class="monitor-bar">
+            <span class="monitor-caption" id="slateStatus">IN PRODUCTION</span>
+            <button class="monitor-btn" id="monitorToggle" type="button" aria-pressed="false">HOLD SLATE</button>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="services section-shell" id="services" aria-labelledby="services-heading">
-        <div class="services-intro">
-          <h2 class="section-heading" id="services-heading">Different disciplines.<br />One clear direction.</h2>
-          <p class="services-aside">Start with what your business needs. The brand, the website, the conversation around it.</p>
+    <!-- 7. RHYTHM (01–04) -->
+    <section class="rhythm-band" id="rhythm" aria-labelledby="rhythm-title">
+      <div class="wrap">
+        <h2 id="rhythm-title">Listen first. Make with purpose.</h2>
+        <div class="rhythm-rows">
+          <article class="rhythm-row"><span class="rhythm-idx">01</span><h3>Listen</h3><p>Understand what you're building and who it's for.</p></article>
+          <article class="rhythm-row"><span class="rhythm-idx">02</span><h3>Define</h3><p>Agree on the story, not just the deliverable.</p></article>
+          <article class="rhythm-row"><span class="rhythm-idx">03</span><h3>Make</h3><p>Film it, cut it, make it worth watching.</p></article>
+          <article class="rhythm-row"><span class="rhythm-idx">04</span><h3>Refine</h3><p>Review together, sharpen, ship.</p></article>
         </div>
-        <div class="service-list">
-          <article class="service-row">
-            <span class="service-no">01</span><h3 class="service-title">Brand &amp; strategy</h3>
-            <p class="service-description">Find the idea, voice, and direction that make your business recognisable for the right reasons.</p>
-            <button class="service-select" type="button" data-service="Brand &amp; strategy" aria-pressed="false"><span class="selection-label">Add to brief</span></button>
-          </article>
-          <article class="service-row">
-            <span class="service-no">02</span><h3 class="service-title">Web design</h3>
-            <p class="service-description">Design a website that makes your business and its story clear, with a considered layout and an easy path to get in touch.</p>
-            <button class="service-select" type="button" data-service="Web design" aria-pressed="false"><span class="selection-label">Add to brief</span></button>
-          </article>
-          <article class="service-row">
-            <span class="service-no">03</span><h3 class="service-title">Social media marketing</h3>
-            <p class="service-description">Bring a clear, consistent brand voice to social media, guided by your audience and business goals.</p>
-            <button class="service-select" type="button" data-service="Social media marketing" aria-pressed="false"><span class="selection-label">Add to brief</span></button>
-          </article>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="method section-shell" id="approach" aria-labelledby="method-heading">
-        <div class="method-heading">
-          <h2 class="section-heading" id="method-heading">Listen first.<br />Make with purpose.</h2>
-          <p>Our rhythm. A conversation, a clear direction, and the space to make it better together.</p>
-        </div>
-        <div class="method-list">
-          <article class="method-step"><span class="step-index">01</span><h3>Listen</h3><p>Understand what matters to you and the people you’re here for.</p></article>
-          <article class="method-step"><span class="step-index">02</span><h3>Define</h3><p>Agree on the problem, the direction, and what success should mean.</p></article>
-          <article class="method-step"><span class="step-index">03</span><h3>Make</h3><p>Turn that thinking into considered creative work.</p></article>
-          <article class="method-step"><span class="step-index">04</span><h3>Refine</h3><p>Review it together and sharpen what needs sharpening.</p></article>
-        </div>
-      </section>
-
-      <section class="faq section-shell" id="faq" aria-labelledby="faq-heading">
-        <h2 class="section-heading" id="faq-heading">A little more clarity.</h2>
+    <!-- 8. FAQ -->
+    <section class="faq-band" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">A little more clarity.</h2>
         <div class="faq-list">
-          <details class="faq-item"><summary>Who is PAU5E for?</summary><p>Founders and growing businesses who want thoughtful creative work grounded in a real goal.</p></details>
-          <details class="faq-item"><summary>Do we need all three services?</summary><p>No. Each is an equal route into a conversation about what your project needs.</p></details>
-          <details class="faq-item"><summary>What does social media marketing include?</summary><p>That depends on the brief. We would agree on specific deliverables and boundaries before work begins.</p></details>
-          <details class="faq-item"><summary>Do you have packages or prices?</summary><p>Scope and pricing are shaped around your goals and the work involved.</p></details>
-          <details class="faq-item"><summary>What does the process look like?</summary><p>Our rhythm is listen, define, make, refine. The shape of the work comes from your brief.</p></details>
-          <details class="faq-item"><summary>How can I get in touch?</summary><p>Use the form below to send us your project brief, or email <a href="mailto:savar@pau5e.in">savar@pau5e.in</a>.</p></details>
+          <details class="faq-item"><summary>Who is PAU5E for?</summary><p>Founders, builders, studios — anyone shipping something worth filming.</p></details>
+          <details class="faq-item"><summary>Do you only make films?</summary><p>Films are the core. Brand, web, and social are the supporting layer — we take them on when the project genuinely calls for them.</p></details>
+          <details class="faq-item"><summary>Do you have packages or prices?</summary><p>Scope and pricing are shaped around your goals and the work involved. Tell us what you're building and we'll shape it with you.</p></details>
+          <details class="faq-item"><summary>What does the process look like?</summary><p>Listen, define, make, refine. A conversation first, a film after.</p></details>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="contact section-shell" id="contact" aria-labelledby="contact-heading">
-        <div class="contact-grid">
-          <div class="contact-copy">
-            <p class="eyebrow">Over to you.</p>
-            <h2 class="section-heading" id="contact-heading">Tell us what you’re building.</h2>
-            <p>Use the form below to send us your project brief, or email us directly. Share your project, goals, and what you need.</p>
-            <p><a href="mailto:savar@pau5e.in">savar@pau5e.in</a></p>
-          </div>
-          <form class="inquiry-form" id="brief-form">
-            <fieldset id="brief-fields" disabled>
-              <legend class="visually-hidden">Your project brief</legend>
-              <div class="form-field"><label for="brief-name">Your name</label><input id="brief-name" name="name" type="text" required autocomplete="name" maxlength="120" /></div>
-              <div class="form-field"><label for="brief-email">Your email</label><input id="brief-email" name="email" type="email" required autocomplete="email" maxlength="254" /></div>
-              <div class="form-field"><label for="brief-message">What are you building?</label><textarea id="brief-message" name="message" required minlength="10" maxlength="4000" rows="6" aria-describedby="form-status"></textarea></div>
-              <!-- Honeypot: leave out of the visitor's normal tab and reading flow. -->
-              <div class="form-field visually-hidden" aria-hidden="true"><label for="brief-website">Website</label><input id="brief-website" name="website" type="text" autocomplete="off" tabindex="-1" /></div>
-            </fieldset>
-            <div id="selected-services" role="status" aria-live="polite" class="selected-services-container">
-              <p class="empty-services">No services selected. You can choose them above.</p>
-            </div>
-            <button class="button button-primary" id="submit-brief" type="submit" disabled>
-              <span class="button-text">Send brief</span>
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="button-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            <noscript><p>Email your project and goals to <a href="mailto:savar@pau5e.in">savar@pau5e.in</a> to start a conversation.</p></noscript>
-          </form>
+    <!-- 9. CONTACT / PITCH FORM -->
+    <section class="contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title">Tell us what you're building →</h2>
+          <p class="contact-lead">Share what you're shipping and we'll write back. Prefer direct email?</p>
+          <a class="email-fallback" href="mailto:savar@pau5e.in">savar@pau5e.in</a>
         </div>
-      </section>
-    </main>
-    <footer class="site-footer section-shell">
-      <a class="brand" href="#top" aria-label="PAU5E, back to top">PAU<span class="brand-mark">5</span>E</a>
-      <p>Brand, web, and social. Made with intention.</p>
-      <small>© <span id="year">2026</span> PAU5E. All rights reserved.</small>
-      <div class="footer-wordmark" aria-hidden="true">PAU<span>5</span>E</div>
-    </footer>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+        <form class="pitch-form" id="brief-form" novalidate>
+          <fieldset class="pitch-fields" id="brief-fields" disabled>
+            <legend class="visually-hidden">Tell us what you're building</legend>
+            <div class="field">
+              <label for="brief-name">Your name</label>
+              <input id="brief-name" name="name" type="text" required autocomplete="name" maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="brief-email">Your email</label>
+              <input id="brief-email" name="email" type="email" required autocomplete="email" maxlength="254" />
+            </div>
+            <div class="field">
+              <label for="brief-message">What are you building?</label>
+              <textarea id="brief-message" name="message" required minlength="10" maxlength="4000" rows="5"></textarea>
+            </div>
+            <div class="field visually-hidden" aria-hidden="true">
+              <label for="brief-website">Website</label>
+              <input id="brief-website" name="website" type="text" autocomplete="off" tabindex="-1" />
+            </div>
+          </fieldset>
+          <div class="form-picks" role="group" aria-label="Formats to include in your pitch">
+            <button class="form-pick" type="button" data-service="Founder films" aria-pressed="false">Founder films</button>
+            <button class="form-pick" type="button" data-service="The builder generation — our series" aria-pressed="false">Series</button>
+            <button class="form-pick" type="button" data-service="Brand &amp; web" aria-pressed="false">Brand &amp; web</button>
+          </div>
+          <div class="selected-bar" id="selected-services" role="status" aria-live="polite">No formats selected (optional).</div>
+          <div>
+            <button class="cta-btn" id="submit-brief" type="submit" disabled>Tell us what you're building →</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <noscript><p>Email <a href="mailto:savar@pau5e.in">savar@pau5e.in</a> directly.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="wrap">
+    <div class="footer-top">
+      <p class="footer-lead">Four students in Bangalore who build things — and film the people who build things. You're watching episode zero of it.</p>
+      <a class="cta-btn" href="mailto:savar@pau5e.in">Tell us what you're building →</a>
+    </div>
+    <div class="bigword" id="footerBigword">
+      <canvas class="footer-logo-canvas" id="footerLogoCanvas" aria-hidden="true"></canvas>
+      <span class="visually-hidden">PAU5E</span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 pau5e — bangalore</span>
+      <span>·</span>
+      <span>instagram</span>
+      <span>·</span>
+      <a href="mailto:savar@pau5e.in">savar@pau5e.in</a>
+      <span>·</span>
+      <span>EP 0 — 12.28.2026</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const body = document.body;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const heroRunway = document.getElementById('top');
+      const heroMark = document.getElementById('heroMark');
+      const brandAnchor = document.getElementById('brandAnchor');
+      const heroEyeStack = document.getElementById('heroEyeStack');
+      const eyeFrames = heroEyeStack ? Array.from(heroEyeStack.querySelectorAll('.eye-frame')) : [];
+      const pauseBand = document.getElementById('pauseBand');
+      const noiseWords = Array.from(document.querySelectorAll('.noise-word'));
+      const pauseBars = document.getElementById('pauseBars');
+      const reelTrack = document.getElementById('reelTrack');
+      const reelStrip = document.getElementById('reelStrip');
+      const reelCount = document.getElementById('reelCount');
+      const srvTabs = Array.from(document.querySelectorAll('.srv-tab'));
+
+      const heroStage = document.getElementById('heroStage');
+      const eyeCycleBtn = document.getElementById('eyeCycleBtn');
+
+      // Lazy-hydrate remaining eye plates after initial paint + deterministic click/keyboard cycle
+      let eyeIdx = 0;
+
+      function hydrateEye(img) {
+        if (img && img.dataset.src && !img.getAttribute('src')) {
+          img.src = img.dataset.src;
+        }
+      }
+
+      function setActiveEye(nextIdx) {
+        if (!eyeFrames.length) return;
+        const targetIdx = nextIdx % eyeFrames.length;
+        hydrateEye(eyeFrames[targetIdx]);
+        hydrateEye(eyeFrames[(targetIdx + 1) % eyeFrames.length]);
+        eyeFrames[eyeIdx].classList.remove('is-active');
+        eyeIdx = targetIdx;
+        eyeFrames[eyeIdx].classList.add('is-active');
+        if (eyeCycleBtn) {
+          const cur = String(eyeIdx + 1).padStart(2, '0');
+          const tot = String(eyeFrames.length).padStart(2, '0');
+          eyeCycleBtn.textContent = `PLATE ${cur} / ${tot}`;
+          eyeCycleBtn.setAttribute('aria-label', `Next backdrop plate (${cur} of ${tot})`);
+        }
+      }
+
+      if (eyeFrames.length > 1) {
+        const warmEyes = () => eyeFrames.forEach(hydrateEye);
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(warmEyes, { timeout: 650 });
+        } else {
+          setTimeout(warmEyes, 250);
+        }
+      }
+
+      if (eyeCycleBtn && eyeFrames.length > 1) {
+        eyeCycleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setActiveEye(eyeIdx + 1);
+        });
+      }
+
+      if (heroRunway && eyeFrames.length > 1) {
+        heroRunway.addEventListener('click', (e) => {
+          if (!body.classList.contains('is-hero-visible')) return;
+          if (e.target.closest('a, button, summary, input, textarea')) return;
+          setActiveEye(eyeIdx + 1);
+        });
+      }
+
+      // Keyboard focus safety: if skip-link or tab lands inside #main while splash dock is still running, finish immediately
+      const skipLink = document.querySelector('.skip-link');
+      let introDone = reduceMotion || window.scrollY > 40;
+      let dockCurr = introDone ? 1 : 0;
+
+      function completeIntro() {
+        introDone = true;
+        dockCurr = 1;
+        applyDock(1);
+      }
+
+      if (skipLink) {
+        skipLink.addEventListener('click', completeIntro);
+        skipLink.addEventListener('keydown', (e) => {
+          if (e.key === 'Tab' && !e.shiftKey) completeIntro();
+        });
+      }
+      if (heroStage) heroStage.addEventListener('focusin', completeIntro);
+
+      // Cached geometry so rAF never triggers forced layout reflow
+      const siteHeader = document.querySelector('.site-header');
+      let anchorCx = 64, anchorCy = 32, introScale = 1, targetScale = 0.08;
+      let startCx = window.innerWidth * 0.45, startCy = 160;
+      let startHalfW = 150, startHalfH = 70;
+      let headerLiftY = 0;
+
+      function cacheDockGeometry() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const anchorRect = brandAnchor.getBoundingClientRect();
+        const markW = heroMark.offsetWidth || 300;
+        const markH = heroMark.offsetHeight || 140;
+        startHalfW = markW / 2;
+        startHalfH = markH / 2;
+
+        // Atmos-style opening: huge (~88vw) stuck cleanly to the TOP-LEFT roof, shrinking exponentially into top-left header
+        introScale = markW > 0 ? Math.min(1, (vw - anchorRect.left * 2) / markW) : 1;
+        const scaledW = markW * introScale;
+        const scaledH = markH * introScale;
+        const topPad = Math.max(8, Math.min(20, vh * 0.015)) + scaledH * 0.07;
+
+        startCx = anchorRect.left + scaledW / 2;
+        startCy = topPad + scaledH / 2;
+        anchorCx = anchorRect.left + anchorRect.width / 2;
+        anchorCy = anchorRect.top + anchorRect.height / 2;
+        targetScale = anchorRect.width > 0 ? (anchorRect.width / markW) : 0.08;
+      }
+
+      let reelTarget = 0, reelCurr = 0;
+      let pauseTarget = 0, pauseCurr = 0;
+      let rafId = null;
+
+      // Symmetric cubic ease-in-out curve matching Atmos.earth pacing (soft release, crisp mid-shrink, soft corner landing)
+      function easeDockCurve(t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function updateHeaderScroll() {
+        if (reduceMotion) return;
+        const followWindow = heroRunway ? Math.max(220, heroRunway.offsetHeight * 0.32) : 280;
+        headerLiftY = Math.max(0, Math.min(84, (window.scrollY - followWindow) * 0.65));
+        if (siteHeader) {
+          siteHeader.style.transform = headerLiftY > 0 ? `translate3d(0, -${headerLiftY.toFixed(1)}px, 0)` : '';
+          siteHeader.style.pointerEvents = headerLiftY >= 72 ? 'none' : '';
+        }
+        applyDock(introDone ? 1 : dockCurr);
+      }
+
+      function computeTargets() {
+        if (pauseBand) {
+          const r = pauseBand.getBoundingClientRect();
+          const vh = window.innerHeight;
+          pauseTarget = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+        }
+
+        if (reelTrack && window.innerWidth >= 860) {
+          const rect = reelTrack.getBoundingClientRect();
+          const scrollable = Math.max(1, reelTrack.offsetHeight - window.innerHeight);
+          reelTarget = Math.max(0, Math.min(1, (-rect.top + 64) / scrollable));
+        }
+      }
+
+      function applyDock(p) {
+        if (reduceMotion) return;
+        const e = easeDockCurve(p);
+        const scale = introScale + e * (targetScale - introScale);
+        const cx = startCx + e * (anchorCx - startCx);
+        const cy = startCy + e * (anchorCy - startCy) - (p >= 0.96 ? headerLiftY : 0);
+
+        heroMark.style.transform = `translate3d(${(cx - startHalfW).toFixed(2)}px, ${(cy - startHalfH).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+
+        // Single physical PAU5E glides straight to zero-velocity arrival; header nav & hero reveal strictly once docked
+        const arrived = p >= 0.96;
+        body.classList.toggle('is-docked', arrived);
+        body.classList.toggle('is-hero-visible', arrived);
+        if (arrived && headerLiftY < 72) {
+          heroMark.removeAttribute('tabindex');
+        } else {
+          heroMark.setAttribute('tabindex', '-1');
+        }
+      }
+
+      function applyPauseCut(p) {
+        if (reduceMotion) return;
+        const shift = (p - 0.45) * 42;
+        noiseWords.forEach((el) => {
+          const dir = Number(el.dataset.dir || 1);
+          el.style.transform = `translate3d(${shift * dir}px, 0, 0)`;
+        });
+        if (pauseBars) {
+          const barL = pauseBars.children[0];
+          const barR = pauseBars.children[1];
+          const gap = Math.sin(p * Math.PI) * 14;
+          if (barL) barL.style.transform = `translate3d(${-gap.toFixed(2)}px, 0, 0)`;
+          if (barR) barR.style.transform = `translate3d(${gap.toFixed(2)}px, 0, 0)`;
+        }
+      }
+
+      function applyReel(p) {
+        if (reduceMotion || window.innerWidth < 860) {
+          reelStrip.style.transform = '';
+          return;
+        }
+        reelStrip.style.transform = `translate3d(${(-p * 66.6667).toFixed(4)}%, 0, 0)`;
+        const idx = Math.min(2, Math.round(p * 2));
+        if (reelCount) reelCount.textContent = `0${idx + 1} / 03`;
+        srvTabs.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+      }
+
+      function tick() {
+        const lerp = 0.14;
+        reelCurr += (reelTarget - reelCurr) * lerp;
+        pauseCurr += (pauseTarget - pauseCurr) * lerp;
+
+        if (Math.abs(reelTarget - reelCurr) < 0.0005) reelCurr = reelTarget;
+        if (Math.abs(pauseTarget - pauseCurr) < 0.0005) pauseCurr = pauseTarget;
+
+        applyPauseCut(pauseCurr);
+        applyReel(reelCurr);
+
+        if (
+          Math.abs(reelTarget - reelCurr) > 0.0005 ||
+          Math.abs(pauseTarget - pauseCurr) > 0.0005
+        ) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function kick() {
+        computeTargets();
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      cacheDockGeometry();
+      computeTargets();
+      reelCurr = reelTarget;
+      pauseCurr = pauseTarget;
+      applyDock(dockCurr);
+      applyPauseCut(pauseCurr);
+      applyReel(reelCurr);
+
+      // Run opening PAU5E -> corner dock sequence matching Atmos middle pacing
+      if (!introDone) {
+        const holdMs = 440;
+        const flyMs = 820;
+        const initTime = performance.now();
+
+        const startFlight = () => {
+          if (introDone) return;
+          cacheDockGeometry();
+          const flightStart = performance.now();
+          const stepIntro = (now) => {
+            if (introDone) return;
+            dockCurr = Math.min(1, (now - flightStart) / flyMs);
+            applyDock(dockCurr);
+            if (dockCurr < 1) {
+              requestAnimationFrame(stepIntro);
+            } else {
+              introDone = true;
+            }
+          };
+          requestAnimationFrame(stepIntro);
+        };
+
+        const readyGate = (document.fonts && document.fonts.ready)
+          ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, holdMs))])
+          : Promise.resolve();
+
+        readyGate.then(() => {
+          const remaining = Math.max(0, holdMs - (performance.now() - initTime));
+          setTimeout(startFlight, remaining);
+        });
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          cacheDockGeometry();
+          if (introDone) updateHeaderScroll();
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!introDone && window.scrollY > 24) completeIntro();
+        updateHeaderScroll();
+        kick();
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        cacheDockGeometry();
+        updateHeaderScroll();
+        kick();
+      });
+
+      // Footer Halftone Stipple Constellation (fine spaced circles + staggered honeycomb lattice + tilted red 5)
+      const footerCanvas = document.getElementById('footerLogoCanvas');
+      if (footerCanvas) {
+        const fCtx = footerCanvas.getContext('2d');
+        const PI2 = Math.PI * 2;
+        let particles = [];
+        let fW = 0, fH = 0, fDpr = 1;
+        let fInView = false, fRaf = null;
+        let fPointerX = -9999, fPointerY = -9999;
+        let paletteColors = ['#ede6d8', '#eb382d'];
+
+        function hash2d(x, y) {
+          const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+          return n - Math.floor(n);
+        }
+
+        function buildFooterParticles() {
+          const rect = footerCanvas.parentElement.getBoundingClientRect();
+          fW = Math.max(280, Math.round(rect.width));
+          fH = Math.max(116, Math.round(fW * 0.30));
+          fDpr = Math.min(2, window.devicePixelRatio || 1);
+          footerCanvas.width = Math.round(fW * fDpr);
+          footerCanvas.height = Math.round(fH * fDpr);
+          footerCanvas.style.height = `${fH}px`;
+
+          const rootTokens = getComputedStyle(document.documentElement);
+          const inkBoneHex = rootTokens.getPropertyValue('--ink-bone').trim() || '#ede6d8';
+          const redHex = rootTokens.getPropertyValue('--red-signal').trim() || '#eb382d';
+          paletteColors = [inkBoneHex, redHex];
+
+          const off = document.createElement('canvas');
+          off.width = fW;
+          off.height = fH;
+          const oCtx = off.getContext('2d');
+
+          // Rasterize bold Bricolage Grotesque PAU5E with tilted crimson 5 cleanly
+          const fontSize = Math.min(fW * 0.275, fH * 0.88);
+          oCtx.font = `800 ${fontSize.toFixed(1)}px "Bricolage Grotesque", system-ui, sans-serif`;
+          oCtx.textBaseline = 'alphabetic';
+
+          const glyphs = [
+            { ch: 'P', red: false },
+            { ch: 'A', red: false },
+            { ch: 'U', red: false },
+            { ch: '5', red: true },
+            { ch: 'E', red: false },
+          ];
+          const widths = glyphs.map((g) => oCtx.measureText(g.ch).width);
+          const track = -fontSize * 0.035;
+          let cursorX = 0;
+          const baseY = fH * 0.82;
+
+          glyphs.forEach((g, idx) => {
+            const w = widths[idx];
+            if (g.red) {
+              oCtx.save();
+              oCtx.fillStyle = redHex;
+              const cx = cursorX + w * 0.5;
+              const cy = baseY - fontSize * 0.34;
+              oCtx.translate(cx, cy);
+              oCtx.rotate((40 * Math.PI) / 180);
+              oCtx.fillText('5', -w * 0.5, fontSize * 0.30);
+              oCtx.restore();
+            } else {
+              oCtx.fillStyle = inkBoneHex;
+              oCtx.fillText(g.ch, cursorX, baseY);
+            }
+            cursorX += w + track;
+          });
+
+          const imgData = oCtx.getImageData(0, 0, fW, fH).data;
+          // Finer, wider-spaced hexagonal stipple lattice so crisp black breathing room surrounds every circle
+          const stepX = Math.max(4.4, fW / 215);
+          const stepY = stepX * 0.866;
+          const cols = Math.floor(fW / stepX);
+          const rows = Math.floor(fH / stepY);
+          const grid = Array.from({ length: rows }, (_, gy) => {
+            const rowOffset = (gy & 1) ? stepX * 0.5 : 0;
+            return Array.from({ length: cols }, (_, gx) => {
+              const sx = Math.min(fW - 1, Math.round(gx * stepX + rowOffset + stepX * 0.5));
+              const sy = Math.min(fH - 1, Math.round(gy * stepY + stepY * 0.5));
+              const p = (sy * fW + sx) * 4;
+              if (imgData[p + 3] < 115) return -1;
+              return imgData[p] > 230 && imgData[p + 1] < 120 ? 1 : 0;
+            });
+          });
+
+          const next = [];
+          const baseR = Math.max(1.05, stepX * 0.255);
+          const spreadR = Math.max(54, fH * 0.62);
+
+          for (let gy = 0; gy < rows; gy++) {
+            const rowOffset = (gy & 1) ? stepX * 0.5 : 0;
+            for (let gx = 0; gx < cols; gx++) {
+              const cBand = grid[gy][gx];
+              if (cBand < 0) continue;
+              let neighbors = 0;
+              for (let dy = -1; dy <= 1; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                  if (!dx && !dy) continue;
+                  if (grid[gy + dy] && grid[gy + dy][gx + dx] >= 0) neighbors++;
+                }
+              }
+
+              const h1 = hash2d(gx * 1.13, gy * 1.37);
+              const h2 = hash2d(gx + 23.7, gy + 41.3);
+              const h3 = hash2d(gx * 0.71 + 7, gy * 0.89 + 13);
+              const isEdge = neighbors < 6;
+
+              // Keep core legible while allowing airy optical stipple breaks near edges
+              if (!isEdge && h1 > 0.92) continue;
+              if (isEdge && h1 > 0.78) continue;
+
+              const jx = (h2 - 0.5) * stepX * (isEdge ? 0.38 : 0.14);
+              const jy = (h3 - 0.5) * stepY * (isEdge ? 0.38 : 0.14);
+              const tx = gx * stepX + rowOffset + stepX * 0.5 + jx;
+              const ty = gy * stepY + stepY * 0.5 + jy;
+              const angle = h1 * PI2;
+              const dist = spreadR * (0.24 + h2 * 0.82);
+              const r = isEdge ? baseR * (0.58 + h2 * 0.34) : baseR * (0.86 + h3 * 0.24);
+              const sx = tx + Math.cos(angle) * dist;
+              const sy = ty + Math.sin(angle) * dist;
+
+              next.push({
+                tx, ty, sx, sy,
+                x: reduceMotion ? tx : sx,
+                y: reduceMotion ? ty : sy,
+                vx: 0, vy: 0,
+                r,
+                cBand,
+                tier: isEdge ? 1 : 2,
+                isEdge,
+                phase: h1 * PI2,
+              });
+
+              // Fine floating micro-dust satellites around outer edges
+              if (isEdge && h2 > 0.64) {
+                const dAngle = h3 * PI2;
+                const dOff = stepX * (1.35 + h1 * 1.85);
+                const hx = tx + Math.cos(dAngle) * dOff;
+                const hy = ty + Math.sin(dAngle) * dOff;
+                const hsx = hx + Math.cos(angle + 1.1) * dist * 1.18;
+                const hsy = hy + Math.sin(angle + 1.1) * dist * 1.18;
+                next.push({
+                  tx: hx, ty: hy, sx: hsx, sy: hsy,
+                  x: reduceMotion ? hx : hsx,
+                  y: reduceMotion ? hy : hsy,
+                  vx: 0, vy: 0,
+                  r: Math.max(0.75, baseR * (0.34 + h1 * 0.28)),
+                  cBand,
+                  tier: 0,
+                  isEdge: true,
+                  phase: h2 * PI2,
+                });
+              }
+            }
+          }
+          particles = next;
+          if (reduceMotion) drawFooterParticles(1, 0);
+        }
+
+        const TIER_ALPHAS = [0.38, 0.72, 0.94];
+        function drawFooterParticles(assemble, time) {
+          fCtx.setTransform(fDpr, 0, 0, fDpr, 0, 0);
+          fCtx.clearRect(0, 0, fW, fH);
+
+          // 6 batched draw calls total (2 palette colors × 3 optical alpha tiers)
+          const buckets = [[[], [], []], [[], [], []]];
+          const repR = 115;
+
+          for (let i = 0; i < particles.length; i++) {
+            const pt = particles[i];
+            if (reduceMotion) {
+              pt.x = pt.tx; pt.y = pt.ty;
+              buckets[pt.cBand][pt.tier].push(pt);
+              continue;
+            }
+
+            // Left-to-right eased assembly wave across the wordmark
+            const rawWave = (assemble * 1.32) - (pt.tx / Math.max(1, fW)) * 0.32;
+            const wave = rawWave <= 0 ? 0 : rawWave >= 1 ? 1 : 1 - Math.pow(1 - rawWave, 3);
+            let goalX = pt.sx + (pt.tx - pt.sx) * wave;
+            let goalY = pt.sy + (pt.ty - pt.sy) * wave;
+
+            if (pt.isEdge) {
+              const drift = pt.tier === 0 ? 2.4 : 1.45;
+              goalX += Math.sin(time * 0.0017 + pt.phase) * drift;
+              goalY += Math.cos(time * 0.0014 + pt.phase * 1.2) * drift;
+            } else {
+              goalY += Math.sin(time * 0.0011 + pt.tx * 0.012) * 0.45;
+            }
+
+            // Silky damped spring + tangential magnetic cursor ripple
+            let ax = (goalX - pt.x) * 0.088;
+            let ay = (goalY - pt.y) * 0.088;
+            if (fPointerX > -500) {
+              const dx = pt.x - fPointerX;
+              const dy = pt.y - fPointerY;
+              const dSq = dx * dx + dy * dy;
+              if (dSq < repR * repR && dSq > 0.25) {
+                const d = Math.sqrt(dSq);
+                const strength = (1 - d / repR);
+                const push = strength * strength * 4.8;
+                ax += (dx / d) * push - (dy / d) * push * 0.22;
+                ay += (dy / d) * push + (dx / d) * push * 0.22;
+              }
+            }
+            pt.vx = (pt.vx + ax) * 0.78;
+            pt.vy = (pt.vy + ay) * 0.78;
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+
+            let tier = pt.tier;
+            if (pt.isEdge && tier === 1 && Math.sin(time * 0.0024 + pt.phase) < -0.25) {
+              tier = 0;
+            }
+            buckets[pt.cBand][tier].push(pt);
+          }
+
+          for (let c = 0; c < 2; c++) {
+            fCtx.fillStyle = paletteColors[c];
+            for (let t = 0; t < 3; t++) {
+              const list = buckets[c][t];
+              if (!list.length) continue;
+              fCtx.globalAlpha = TIER_ALPHAS[t];
+              fCtx.beginPath();
+              for (let i = 0; i < list.length; i++) {
+                const pt = list[i];
+                fCtx.moveTo(pt.x + pt.r, pt.y);
+                fCtx.arc(pt.x, pt.y, pt.r, 0, PI2);
+              }
+              fCtx.fill();
+            }
+          }
+          fCtx.globalAlpha = 1;
+        }
+
+        function tickFooter(now) {
+          if (!fInView || reduceMotion) { fRaf = null; return; }
+          const r = footerCanvas.getBoundingClientRect();
+          const vh = window.innerHeight || 900;
+          const assemble = Math.max(0, Math.min(1, (vh * 1.04 - r.top) / (vh * 0.46)));
+          drawFooterParticles(assemble, now);
+          fRaf = requestAnimationFrame(tickFooter);
+        }
+
+        const startFooterLoop = () => {
+          if (reduceMotion) {
+            drawFooterParticles(1, 0);
+            return;
+          }
+          if (!fRaf && fInView) fRaf = requestAnimationFrame(tickFooter);
+        };
+
+        const readyInit = () => {
+          buildFooterParticles();
+          if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver((entries) => {
+              fInView = entries[0].isIntersecting;
+              if (fInView) startFooterLoop();
+            }, { rootMargin: '120px 0px' });
+            obs.observe(footerCanvas);
+          } else {
+            fInView = true;
+            startFooterLoop();
+          }
+        };
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(readyInit);
+        } else {
+          readyInit();
+        }
+
+        footerCanvas.addEventListener('pointermove', (e) => {
+          const r = footerCanvas.getBoundingClientRect();
+          fPointerX = e.clientX - r.left;
+          fPointerY = e.clientY - r.top;
+        });
+        footerCanvas.addEventListener('pointerleave', () => { fPointerX = -9999; fPointerY = -9999; });
+        window.addEventListener('resize', () => {
+          buildFooterParticles();
+          if (reduceMotion) drawFooterParticles(1, 0);
+        });
+      }
+
+      srvTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          if (window.innerWidth < 860) return;
+          const idx = Number(tab.dataset.slide);
+          const scrollable = Math.max(1, reelTrack.offsetHeight - window.innerHeight);
+          const topBase = reelTrack.getBoundingClientRect().top + window.scrollY - 64;
+          window.scrollTo({ top: topBase + (idx / 2) * scrollable, behavior: 'smooth' });
+        });
+      });
+
+      // Work Monitor Slate Hold / Roll Toggle
+      const workMonitor = document.getElementById('workMonitor');
+      const workImg = document.getElementById('workImg');
+      const monitorToggle = document.getElementById('monitorToggle');
+      const slateStatus = document.getElementById('slateStatus');
+      if (workImg && reduceMotion && workImg.dataset.still) {
+        workImg.src = workImg.dataset.still;
+      }
+      if (monitorToggle && workMonitor && workImg) {
+        let slated = false;
+        monitorToggle.addEventListener('click', () => {
+          slated = !slated;
+          workMonitor.classList.toggle('is-slated', slated);
+          monitorToggle.setAttribute('aria-pressed', String(slated));
+          monitorToggle.textContent = slated ? 'ROLL REEL' : 'HOLD SLATE';
+          if (slateStatus) slateStatus.textContent = slated ? 'SLATE HELD' : 'IN PRODUCTION';
+          if (!reduceMotion) {
+            workImg.src = slated ? workImg.dataset.still : workImg.dataset.anim;
+          }
+        });
+      }
+
+      // Subtle Hero optical eye parallax (native cursor preserved; zero custom cursor overlay)
+      if (heroEyeStack && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let mx = 0, my = 0, rx = 0, ry = 0, eyeRaf = null;
+        const vw = () => window.innerWidth || 1440;
+        const vh = () => window.innerHeight || 900;
+
+        function animEyeParallax() {
+          rx += (mx - rx) * 0.14;
+          ry += (my - ry) * 0.14;
+          if (body.classList.contains('is-hero-visible') && window.scrollY <= heroRunway.offsetHeight) {
+            const ox = (rx - 0.5) * -18;
+            const oy = (ry - 0.5) * -12;
+            heroEyeStack.style.transform = `translate3d(${ox.toFixed(2)}px, ${oy.toFixed(2)}px, 0) scale(1.03)`;
+          }
+          if (Math.abs(mx - rx) > 0.002 || Math.abs(my - ry) > 0.002) {
+            eyeRaf = requestAnimationFrame(animEyeParallax);
+          } else {
+            eyeRaf = null;
+          }
+        }
+
+        window.addEventListener('pointermove', (e) => {
+          mx = Math.max(0, Math.min(1, e.clientX / vw()));
+          my = Math.max(0, Math.min(1, e.clientY / vh()));
+          if (!eyeRaf) eyeRaf = requestAnimationFrame(animEyeParallax);
+        });
+      }
+
+      // Carried-over v1 Pitch Form + Service Sync
+      const form = document.getElementById('brief-form');
+      const fields = document.getElementById('brief-fields');
+      const submitBtn = document.getElementById('submit-brief');
+      const statusEl = document.getElementById('form-status');
+      const selectedEl = document.getElementById('selected-services');
+      const pickBtns = Array.from(document.querySelectorAll('.srv-pick, .form-pick'));
+      const selectedServices = new Set();
+
+      if (fields && submitBtn) {
+        fields.disabled = false;
+        submitBtn.disabled = false;
+      }
+
+      function renderSelected(flash = false) {
+        const list = Array.from(selectedServices);
+        selectedEl.textContent = list.length
+          ? `Selected: ${list.join(' · ')}`
+          : 'No formats selected (optional).';
+        if (flash) {
+          selectedEl.classList.add('is-flash');
+          setTimeout(() => selectedEl.classList.remove('is-flash'), 150);
+        }
+        pickBtns.forEach((b) => {
+          const active = selectedServices.has(b.dataset.service);
+          b.setAttribute('aria-pressed', String(active));
+          if (b.classList.contains('srv-pick')) {
+            b.textContent = active ? 'Selected ✓' : 'Select for pitch';
+          }
+        });
+      }
+
+      pickBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.dataset.service;
+          if (selectedServices.has(name)) selectedServices.delete(name);
+          else selectedServices.add(name);
+          renderSelected(true);
+        });
+      });
+
+      const nameInput = document.getElementById('brief-name');
+      const emailInput = document.getElementById('brief-email');
+      const messageInput = document.getElementById('brief-message');
+      [nameInput, emailInput, messageInput].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', () => {
+          if (el.hasAttribute('aria-invalid')) {
+            el.removeAttribute('aria-invalid');
+            el.removeAttribute('aria-describedby');
+          }
+        });
+      });
+
+      function failField(el, msg) {
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', 'form-status');
+        statusEl.textContent = msg;
+        el.focus();
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = nameInput.value.trim();
+          const email = emailInput.value.trim();
+          const message = messageInput.value.trim();
+          const website = document.getElementById('brief-website').value;
+
+          if (!name) { failField(nameInput, 'Add your name.'); return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { failField(emailInput, 'Enter a valid email.'); return; }
+          if (message.length < 10) { failField(messageInput, 'Write at least 10 characters about what you are building.'); return; }
+
+          submitBtn.disabled = true;
+          statusEl.textContent = 'Sending pitch…';
+          const ac = typeof AbortController === 'function' ? new AbortController() : null;
+          const timer = ac ? setTimeout(() => ac.abort(), 12000) : null;
+          try {
+            const res = await fetch('/api/submit-brief', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, message, website, services: Array.from(selectedServices) }),
+              signal: ac ? ac.signal : undefined,
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.ok) {
+              statusEl.textContent = data.message || 'Your pitch has been recorded. Thank you.';
+              form.reset();
+              selectedServices.clear();
+              renderSelected();
+            } else if (res.status === 429) {
+              statusEl.textContent = 'Too many attempts — wait a moment or email savar@pau5e.in directly.';
+            } else if (res.status >= 500) {
+              statusEl.textContent = 'Server error — email savar@pau5e.in directly so we don’t miss your pitch.';
+            } else {
+              statusEl.textContent = data.message || 'Pitch not recorded — email savar@pau5e.in directly.';
+            }
+          } catch (err) {
+            statusEl.textContent = (err && err.name === 'AbortError')
+              ? 'Request timed out — check your connection or email savar@pau5e.in directly.'
+              : 'Network unavailable — email savar@pau5e.in directly.';
+          } finally {
+            if (timer) clearTimeout(timer);
+            submitBtn.disabled = false;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
 </html>

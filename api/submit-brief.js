@@ -1,6 +1,10 @@
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSc6BTeREiaBrgUmtMXIIK5bTyRfZsK8ghdkcWyaMEMBFe5bfw/formResponse?hl=en';
 const MAX_BYTES = 16 * 1024;
-const SERVICES = new Set(['Brand & strategy', 'Web design', 'Social media marketing']);
+const SERVICES = new Set([
+  'Founder films',
+  'The builder generation — our series',
+  'Brand & web',
+]);
 
 function reply(res, status, errorCode, message) {
   res.statusCode = status;
@@ -14,6 +18,8 @@ function allowedOrigin(origin) {
   if (process.env.NODE_ENV !== 'production') {
     allowed.add('http://localhost:5173');
     allowed.add('http://127.0.0.1:5173');
+    allowed.add('http://localhost:3000');
+    allowed.add('http://127.0.0.1:3000');
   }
   return typeof origin === 'string' && allowed.has(origin);
 }
@@ -56,7 +62,6 @@ async function readBody(req) {
     if (Buffer.byteLength(raw) > MAX_BYTES) throw new Error('size');
     return JSON.parse(raw);
   }
-  // Vercel may have already parsed JSON before invoking this handler.
   if (Buffer.byteLength(JSON.stringify(raw) ?? '') > MAX_BYTES) throw new Error('size');
   return raw;
 }
@@ -66,29 +71,29 @@ export default async function submitBrief(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
-    return reply(res, 405, 'METHOD_NOT_ALLOWED', 'Use POST to submit a brief.');
+    return reply(res, 405, 'METHOD_NOT_ALLOWED', 'Use POST to submit a pitch.');
   }
   if (!allowedOrigin(req.headers?.origin)) return reply(res, 403, 'ORIGIN_NOT_ALLOWED', 'Submission is not permitted.');
   if (!/^application\/json(?:\s*;.*)?$/i.test(req.headers?.['content-type'] ?? '')) {
-    return reply(res, 415, 'UNSUPPORTED_MEDIA_TYPE', 'Submit your brief as JSON.');
+    return reply(res, 415, 'UNSUPPORTED_MEDIA_TYPE', 'Submit your pitch as JSON.');
   }
   let body;
   try {
     body = await readBody(req);
   } catch (error) {
-    return reply(res, 400, 'INVALID_BRIEF', error.message === 'size' ? 'The brief is too large.' : 'Invalid brief.');
+    return reply(res, 400, 'INVALID_BRIEF', error.message === 'size' ? 'The pitch is too large.' : 'Invalid pitch.');
   }
   if (!body || typeof body !== 'object' || Array.isArray(body)
     || typeof body.name !== 'string' || typeof body.message !== 'string'
     || !validEmail(body.email) || !Array.isArray(body.services) || body.services.length > 3
     || body.services.some(service => !SERVICES.has(service))
     || (body.website !== undefined && (typeof body.website !== 'string' || body.website.length > 0))) {
-    return reply(res, 400, 'INVALID_BRIEF', 'Invalid brief.');
+    return reply(res, 400, 'INVALID_BRIEF', 'Invalid pitch.');
   }
   const name = body.name.trim();
   const message = body.message.trim();
   if (!name || name.length > 120 || message.length < 10 || message.length > 4000) {
-    return reply(res, 400, 'INVALID_BRIEF', 'Invalid brief.');
+    return reply(res, 400, 'INVALID_BRIEF', 'Invalid pitch.');
   }
   const payload = new URLSearchParams({
     'entry.971340714': name,
@@ -106,18 +111,18 @@ export default async function submitBrief(req, res) {
       redirect: 'manual',
       signal: AbortSignal.timeout(10_000),
     });
-    if (response.status !== 200) return reply(res, 502, 'SUBMISSION_UNCONFIRMED', 'We could not confirm your brief was recorded.');
+    if (response.status !== 200) return reply(res, 502, 'SUBMISSION_UNCONFIRMED', 'We could not confirm your pitch was recorded.');
     const html = await response.text();
     const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
       .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
     if (!/\bYour response has been recorded\b/i.test(text)) {
-      return reply(res, 502, 'SUBMISSION_UNCONFIRMED', 'We could not confirm your brief was recorded.');
+      return reply(res, 502, 'SUBMISSION_UNCONFIRMED', 'We could not confirm your pitch was recorded.');
     }
-    return reply(res, 200, null, 'Your brief has been recorded. Thank you.');
+    return reply(res, 200, null, 'Your pitch has been recorded. Thank you.');
   } catch (error) {
     const timeout = error?.name === 'TimeoutError' || error?.name === 'AbortError';
     return reply(res, timeout ? 504 : 502, 'SUBMISSION_UNCONFIRMED',
-      'We could not confirm your brief was recorded. It may have been received; please check before submitting again.');
+      'We could not confirm your pitch was recorded. It may have been received; please check before submitting again.');
   }
 }
