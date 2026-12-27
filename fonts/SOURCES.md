@@ -17,3 +17,5 @@ Downloaded WOFF2 binaries for offline/self-hosted zero-third-party-request perfo
 - **cabinet-grotesk** — Fontshare Free Font License (ITF) — Source: https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&display=swap (3 woff2 files)
 - **satoshi** — Fontshare Free Font License (ITF) — Source: https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap (3 woff2 files)
 - **ibm-plex-mono** — SIL Open Font License 1.1 — Source: https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&display=swap (2 woff2 files)
+
+- **Archivo Black** (400, Latin) — SIL Open Font License 1.1. [Fontsource WOFF2](https://cdn.jsdelivr.net/fontsource/fonts/archivo-black@latest/latin-400-normal.woff2) saved as `archivo-black-400.woff2`. [License](https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/OFL.txt) saved as `archivo-black-OFL.txt`. Used for display headings and the pause sequence.

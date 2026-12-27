@@ -155,7 +155,9 @@ All items below are public domain or Prelinger Archives items downloaded from ar
 - **Extracted GIFs/Stills:** `eyes/eye-kinoglaz-1924-raw.gif`, `eyes/eye-kinoglaz-1924-halftone.gif`, `eyes/eye-kinoglaz-1924-still.png`, `eyes/eye-kinoglaz-open-raw.gif`, `eyes/eye-kinoglaz-open-halftone.gif`, `eyes/eye-kinoglaz-open-still.png`
 
 
-## Direct-Stare Edge-to-Edge `2048×1152` 1-Bit Halftone Hero Deck (`assets/ia/eyes/hero-eye-01.png` .. `08.png`)
+## Original 2048 × 1152 halftone hero plates
+
+These numbers refer to the original filenames. PNGs 03–05 remain in `eyes/`. PNGs 01, 02, 06, 07 and 08 moved to [the retired collection](../eye-library/retired/). See the [current running order](../SOURCES.md).
 *(Strict 1-bit binary threshold halftone `#000000` + `#E0D9CC`, `2×2` dot matrix, iris locked to exact `(50.0%, 50.0%)`, 100% direct straight-at-camera PD/CC0 sources)*
 
 - `hero-eye-01.png`: Wikimedia Commons, *Green (51630371173)* (`2428×2257`, standing silhouette reflection inside pupil) — **Public Domain** — https://commons.wikimedia.org/wiki/File:Green_(51630371173).jpg

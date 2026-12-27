@@ -382,3 +382,66 @@ did:
   - Rasterized the exact `Bricolage Grotesque 800` `'5'` rotated `40deg` in `#eb382d` on transparent ground (`16px`, `32px`, `48px`, `180px`) and wired favicon `<link>` tags into `<head>`.
 - **Verified in Playwright (`scratch/qa_verify.mjs` + settled footer + asset HTTP check) after final edit:**
   - `1920`, `1440`, `390`, `320` all passed (`0` overflow, `0` console errors, `0` external requests, `missingLockedCopy: []`), `ico/f32/f16/apple` all `200 OK`, visually verified settled stipple (`scratch/1440-footer-stipple.png`).
+
+## run 31 — 2026-12-20 (~2m)
+did: Audited local Chromium layouts at 320, 390, 768 and 1440 × 844. No horizontal page overflow or uncaught page errors. Axe returned no violations at 390 and 1440 in the initial state. Checked keyboard focus through Services, selection sync, empty form focus, offline and simulated 502 recovery. Site unchanged.
+options awaiting human: Prioritize Services navigation, hero loading and pitch recovery. Keep existing visual direction.
+blocked: No live submission or production network measurements. Used a mocked endpoint to avoid sending test leads.
+next: Align desktop reel focus and active state, use direct section anchors for reduced motion, defer unused plates and preserve uncertain delivery feedback.
+human checklist: Review the priorities and decide whether to retain the desktop pinned reel. Check the final pitch flow on a real phone before launch.
+
+## run 32 — 2026-12-20 (~7 min)
+did: Implemented the audit recommendations. Desktop Services uses editorial tabs above 859px with arrow keys, Home and End. Mobile retains all three services. Added pitch handoff, explicit confirmation and recovery, larger mobile labels, returning navigation, a once-per-session intro, tighter Thesis/About and mobile Rhythm spacing, and a static email fallback. Removed the placeholder social handle. Switched to versioned lossless WebP plates with portrait crops and one plate ahead, deferred footer particle generation, and replaced the archival GIF with a labeled, visibility-aware MP4. Added sharing metadata and artwork, canonical URL, Organization data, sitemap, robots, deployment exclusions, cache headers and staging origin support. Updated DEPLOY.md and assets/SOURCES.md.
+
+QA: All 44 checked copy strings matched. Chromium passed 320, 390, 768, 860, 1440 and 1920px widths, keyboard tabs, responsive switching, all FAQs, the plate cycle and reel controls. Reduced motion checked at 320, 860 and 1440. Axe found no violations in tested 320, 390 and 1440 states. Tested client and API with simulated upstream confirmation, timeout, unconfirmed response, offline and rate limiting. No live submission. Saved 20 section screenshots and two local Lighthouse reports under qa/dec20/.
+
+Local mobile Lighthouse, isolated before and after runs: 1,225 to 329 KiB initial transfer, LCP 3.0 to 2.6 s, FCP 1.5 to 1.7 s, CLS 0, TBT 0 ms. Performance 94 to 96, accessibility and SEO 100. Post-change performance varied from 91 to 96 across runs including concurrent QA. These are local lab numbers only.
+options awaiting human: Review desktop Services tabs and mobile pitch flow. Canonical host is pau5e.in.
+blocked: Production metrics, a physical phone check and Google Forms delivery verification require the founder's staging/deployment checkpoint.
+next: Review the section screenshots and verify staging per DEPLOY.md. No deployment or domain changes made.
+human checklist: Check desktop tabs, mobile service selection and the social card. On staging, submit one labeled test and verify the response before the Dec 21 flip.
+
+## run 33 — 2026-12-20 (~3 min)
+did: Built candidates/hero-comparison.html with three hero studies, phone and desktop layouts, individual views and independent button shapes. Verified font loading, controls, spacing and overflow at 320, 390, 728 and 1440px. Recorded the Archivo Black source and OFL license. The production site is unchanged in this run.
+options awaiting human: A Archivo Black with pill buttons, B Unbounded with 8px corners, C Space Grotesk with square buttons.
+blocked: None.
+next: Apply the selected styling after creative approval.
+human checklist: Compare A, B and C on phone and desktop. Try the same shape across all three, then pick a headline font and corner style.
+
+## run 34 — 2026-12-20 (~3 min)
+did: Applied A across the local build. Archivo Black headings, Instrument Sans CTAs, pill buttons, original Bricolage Grotesque wordmark and Space Mono metadata. Updated social artwork, type rules, deploy notes and font exclusions. All 44 copy checks passed. Checked layouts at 320, 390, 768, 860, 1440 and 1920px including keyboard, reduced motion and service selection. Saved 20 section screenshots in qa/direction-a/. Tested the separate serif comparison at 320, 390, 728 and 1440px.
+options awaiting human: candidates/serif-comparison.html compares A as built, B with Fraunces italic on “pause.” and C with full Fraunces headings. Both Fraunces files stay outside the production build.
+blocked: None locally. No deployment.
+next: Keep A unless the founder chooses a serif treatment.
+human checklist: Review the headline on phone and desktop and decide whether “pause.” should switch to italic.
+
+## run 35 — 2026-12-20 (~1 min)
+did: Made a separate hero study in candidates/instrument-serif.html. Tuned upright Instrument Serif at 1.16em on “pause.” and verified three type choices in phone and desktop modes at 320, 390, 728 and 1440px. Recorded the font source and OFL under candidates/fonts/. Production files unchanged.
+options awaiting human: A Archivo Black throughout, B Fraunces Italic on “pause.”, C Instrument Serif Regular on “pause.”
+blocked: None.
+next: Keep direction A on the main site until the accent is approved.
+human checklist: Compare B and C at phone size.
+
+## run 36 — 2026-12-20 (~6 min)
+did: Applied the founder's privacy and portfolio direction. Omitted the previous footer biography and the first Work sentence. Replaced playback with a custom Episode 0 announcement using the existing release date and slate copy. Excluded the retired reel and poster from the Vercel upload. Updated the opening sequence, plate swaps, directional navigation, scroll-linked pause on phone and desktop, text entrances, service tabs, selection handoff, process rows, native FAQ disclosures, inline pitch errors and footer animation. Kept the selected Archivo Black direction.
+QA: 43 retained copy strings matched. Checked the public HTML, CSS and API for personal details and removed claims. Chromium passed 320, 390, 768, 860, 1440 and 1920px with additional reduced-motion and keyboard runs. Tested the pause stop, fast intro exit, direction threshold, tab geometry, FAQ opening and closing, motion preference changes and footer settling. Pitch tests used simulated Google responses. Saved 20 screenshots and local Lighthouse output under qa/ux/. Local mobile scores were 94 performance, 100 accessibility and 100 SEO, with zero layout shift.
+options awaiting human: Review the announcement, pause sequence and contact flow.
+blocked: Live delivery and physical device checks reserved for staging. No deployment.
+next: Founder review before staging and domain flip.
+human checklist: On a phone, scroll through the pause sequence, select a service, follow Continue to pitch and check the footer email action. Confirm the announced release date and verify one staging submission.
+
+## run 37 — 2026-12-20 (~3 min)
+did: Removed the release announcement, Work navigation link, and dated hero and footer references. Services now flows directly into Rhythm. Kept the general docuseries offering. The first eye fades in once decoded, with a fixed scale and a gentler pointer response. Manual changes dissolve over the preceding eye. Updated the staging checklist and narrow-phone spacing.
+QA: Checked 320, 390, 768, 860, 1440 and 1920px layouts, all section links, keyboard navigation, plate cycling, FAQs, service handoff and reduced motion in Chromium. Sampled opacity on a normal load, a delayed image, an interrupted intro and reduced motion. The eye faded continuously while text loaded independently. Checked the hero control row from 320 to 390px. Saved 19 screenshots in qa/eye-fade/.
+options awaiting human: Review the new entrance on a fresh visit.
+blocked: None locally. No deployment.
+next: Staging review when ready.
+human checklist: Check the opening, Next Plate and the transition from Services to Rhythm on a phone.
+
+## run 38 — 2026-12-20 (~8 min)
+did: Reviewed Internet Archive search results and selected two CC0 photographs from Wikimedia Commons. Kept the opening image, reframed 03 and softened the reflection in the former 08. Added the two new eyes at 02 and 04. The hero now cycles through five photographs. Updated the cache path, source records and local comparison boards. Moved five original PNGs and all sixteen previous WebPs into assets/eye-library/ and verified their SHA-256 hashes. Vercel excludes the library.
+QA: Checked all five plates at 390px and 1440px, saved screenshots in qa/eyes-v2/ and tested wraparound and rapid taps at 320px, 390px and 1440px. Only two images loaded initially. Normal, delayed, skipped and reduced-motion entrances passed. Section checks and axe passed at 390px and 1440px.
+options awaiting human: Review the five images in order, especially the new 02 and 04.
+blocked: Internet Archive results were mostly illustrations. Used CC0 photographs from Wikimedia Commons instead. Local file URLs flagged font preload failures, so the request checks were repeated using browser routes backed by local files and passed.
+next: Staging review when ready. No deployment.
+human checklist: Tap Next Plate five times on a phone to check the sequence and return to the original opening.

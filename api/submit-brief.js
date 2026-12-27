@@ -12,7 +12,7 @@ function reply(res, status, errorCode, message) {
 }
 
 function allowedOrigin(origin) {
-  const allowed = new Set(['https://www.pau5e.in', 'https://pau5e.in']);
+  const allowed = new Set(['https://www.pau5e.in', 'https://new.pau5e.in', 'https://pau5e.in']);
   const preview = process.env.VERCEL_URL;
   if (preview && /^[a-z0-9.-]+(?::\d+)?$/i.test(preview)) allowed.add(`https://${preview}`);
   if (process.env.NODE_ENV !== 'production') {

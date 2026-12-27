@@ -8,18 +8,16 @@ refs/
 qa/
 contact-sheet.html
 
-# Unused archive source crops/clips outside the active index.html deck
-assets/ia/*
-!assets/ia/eyes/
-assets/ia/eyes/*
-!assets/ia/eyes/hero-eye-0*.png
-!assets/ia/ChelovekskinoapparatomManWithAMovieCamera/
-!assets/ia/HowtheEy1941/
+# Only derived, production-ready media is served.
+assets/ia/
+assets/eye-library/
+assets/archive-001.*
+assets/SOURCES.md
 
-# Retired / alternative font candidates not loaded in index.html
+# Retired fonts
 fonts/*.css
 fonts/SOURCES.md
-fonts/archivo*
+fonts/archivo-1.woff2
 fonts/big-shoulders-display*
 fonts/cabinet-grotesk*
 fonts/clash-display*

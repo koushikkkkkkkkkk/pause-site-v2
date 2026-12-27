@@ -1,8 +1,15 @@
 /* PAU5E v2 — Design Tokens
  * Palette: True Cinema Black + Warm Halide Bone + AA Signal Crimson (#eb382d >= 4.76:1)
- * Type: Bricolage Grotesque (display) + Instrument Sans (editorial & UI) + Space Mono (slate/timecode)
+ * Type: Archivo Black (display) + Bricolage Grotesque (mark) + Instrument Sans (editorial & UI) + Space Mono (slate/timecode)
  */
 
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('./fonts/archivo-black-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: 'Bricolage Grotesque';
   src: url('./fonts/bricolage-grotesque-1.woff2') format('woff2');
@@ -49,19 +56,21 @@
   --scrim-soft: rgba(0, 0, 0, 0.14);
 
   /* Typography */
-  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-display: 'Archivo Black', system-ui, sans-serif;
+  --font-mark: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --font-editorial: 'Instrument Sans', system-ui, -apple-system, sans-serif;
   --font-text: 'Instrument Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Typographic Role Tokens (Dark-Surface Calibrated) */
-  --track-display: -0.025em;
-  --track-heading: -0.02em;
+  --track-display: -0.055em;
+  --track-heading: -0.045em;
   --track-body: 0.005em;
   --track-mono: 0.05em;
-  --text-meta: clamp(0.8rem, 0.9vw, 0.88rem);
+  --text-meta: clamp(0.875rem, 1vw, 0.95rem);
 
   /* Layout & Fluid Curves */
+  --radius-pill: 999px;
   --wrap: min(1680px, 100%);
   --gutter: clamp(1.25rem, 3vw, 3rem);
   --section-pad: clamp(6.5rem, 12vw, 11.5rem);
